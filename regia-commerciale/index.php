@@ -31,12 +31,13 @@ regia_headers();
 if (!defined('DONOTCACHEPAGE')) {
     define('DONOTCACHEPAGE', true);
 }
-$wp = dirname(__DIR__, 2) . '/wp-load.php';
-if (!is_readable($wp)) {
+if (!is_readable(dirname(__DIR__, 2) . '/wp-load.php')) {
     http_response_code(503);
     exit('Accesso riservato temporaneamente indisponibile.');
 }
-require_once $wp;
+// Carica WordPress dalla sua directory, lasciando a WordPress le sue variabili globali.
+chdir(dirname(__DIR__, 2));
+require_once dirname(__DIR__, 2) . '/wp-load.php';
 regia_headers();
 if (!is_ssl()) {
     regia_message(403, 'Apri la pagina su HTTPS.');
