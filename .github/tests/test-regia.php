@@ -104,6 +104,7 @@ check(regia_salva(version(23,'obsoleta'))==='superata' && regia_corrente()[1]===
 if (isset($argv[1])) {
     $wpdb->value=null;
     $legacy=['sha'=>REGIA_SHA,'gzip'=>base64_encode(file_get_contents($argv[1]))];
-    check(regia_corrente()[0]===REGIA_SHA,'compatibilità con la prima pubblicazione approvata');
+    $html = gzdecode(file_get_contents($argv[1]));
+    check(hash('sha256', $html)===REGIA_SHA && regia_corrente()[0]===hash('sha256',regia_aggiorna_interfaccia($html)),'documento originale e interfaccia aggiornata');
 }
 echo "OK: identità, digest, validità, ordinamento, aggiornamento condizionato e recupero.\n";
