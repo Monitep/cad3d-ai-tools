@@ -8,6 +8,9 @@ const REGIA_SHA = '56173ffc94901bcabd9a0f115338cd01d5467c889b3604908742fa31eac53
 const REGIA_SIZE = 667118;
 const REGIA_OWNER_MAIL_HASHES = ['e9f6f9c0b85a6f0dc74c9be2ee32d3c0306fba430f3229a878d84bfb4915b2f2', 'c5992fd71adcd558d726e7401c0827ecefcbc3d384f4ef47a69fbf926c95153a'];
 
+const REGIA_RECOVERY_SHA = '1da25166656b8dfa97a0aedbbd826b73fa066f326129403d13e5fcbc69688535';
+const REGIA_RECOVERY_SIZE = 742747;
+const REGIA_RECOVERY = 'cad3d_regia_approvata_2026_12';
 const REGIA_RELEASES = 'cad3d_regia_commerciale_release_v2';
 const REGIA_ISSUER = 'https://token.actions.githubusercontent.com';
 const REGIA_ENV = 'regia-commerciale';
@@ -190,6 +193,13 @@ function regia_corrente(): array {
             }
         }
     }
+    $recovery = get_option(REGIA_RECOVERY, []);
+    if (is_array($recovery) && ($recovery['sha'] ?? '') === REGIA_RECOVERY_SHA) {
+        $html = regia_documento($recovery);
+        if ($html !== null) {
+            return [REGIA_RECOVERY_SHA, $html];
+        }
+    }
     $legacy = get_option(REGIA_OPTION, []);
     if (is_array($legacy) && ($legacy['sha'] ?? '') === REGIA_SHA) {
         $legacy['size'] = REGIA_SIZE;
@@ -296,6 +306,26 @@ if ($operation === 'stato' && $method === 'GET') {
     [$sha, $html] = regia_corrente();
     header('Content-Type: application/json; charset=UTF-8');
     echo wp_json_encode(['pagina' => 'regia-commerciale-v2', 'pronta' => $html !== null, 'sha256' => $sha]);
+    exit;
+}
+// Recupero ripetibile del solo documento autorizzato nel codice del sito.
+if ($operation === 'ripristina' && $method === 'POST') {
+    if (($_SERVER['CONTENT_TYPE'] ?? '') !== 'application/gzip' ||
+        (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > REGIA_RECOVERY_SIZE + 1024) {
+        regia_message(415, 'Formato di ripristino non valido.');
+    }
+    $wire = file_get_contents('php://input', false, null, 0, REGIA_RECOVERY_SIZE + 1025);
+    $html = is_string($wire) && strlen($wire) <= REGIA_RECOVERY_SIZE + 1024 ? @gzdecode($wire, REGIA_RECOVERY_SIZE + 1) : false;
+    if (!is_string($html) || strlen($html) !== REGIA_RECOVERY_SIZE || !hash_equals(REGIA_RECOVERY_SHA, hash('sha256', $html))) {
+        regia_message(422, 'Versione non approvata.');
+    }
+    $version = ['sha' => REGIA_RECOVERY_SHA, 'size' => REGIA_RECOVERY_SIZE, 'gzip' => base64_encode(gzencode($html, 6))];
+    update_option(REGIA_RECOVERY, $version, false);
+    if (regia_documento(get_option(REGIA_RECOVERY, [])) !== $html) {
+        regia_message(503, 'Ripristino non completato.');
+    }
+    header('Content-Type: application/json; charset=UTF-8');
+    echo wp_json_encode(['pubblicata' => REGIA_RECOVERY_SHA]);
     exit;
 }
 if ($operation === 'pubblica' && $method === 'POST') {
