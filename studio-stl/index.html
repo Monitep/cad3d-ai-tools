@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Studio STL · CAD3D.Expert</title>
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="studio.js"></script>
+</head>
+<body>
+  <header><span class="brand">CAD3D<span>.Expert</span></span><i></i><b>Studio STL</b><button id="splitWindows" disabled>Affianca finestre</button></header>
+  <main>
+    <h1>Estrattore STL</h1>
+    <form id="lookup">
+      <label for="source">Pagina o codice articolo Designer Club</label>
+      <div class="search"><input id="source" type="text" autocomplete="off" spellcheck="false" placeholder="Incolla il link della scheda oppure il codice articolo" required><button>Apri scheda</button></div>
+      <p id="inputError" role="alert" hidden></p>
+    </form>
+    <div class="split">
+      <section class="panel product" aria-labelledby="productHeading">
+        <div class="bar"><h2 id="productHeading">Scheda prodotto</h2><a id="original" target="_blank" rel="noopener noreferrer" hidden>Apri sito originale</a></div>
+        <div class="photo">
+          <img id="photo" alt="" hidden><span id="photoStatus">Caricamento catalogo…</span>
+          <div class="tabs" aria-label="Immagini prodotto"><button id="pic" aria-pressed="true">Prodotto</button><button id="drawing" aria-pressed="false" disabled>Disegno quotato</button></div>
+        </div>
+        <div class="details"><div class="meta">DESIGNER CLUB · PLASTIC PRONGS</div><h3 id="name">Catalogo Designer Club</h3>
+          <div class="choices"><label>Articolo<select id="family"></select></label><label>Variante<select id="variant"></select></label></div>
+        </div>
+      </section>
+      <section class="panel model" aria-labelledby="modelHeading">
+        <div class="bar"><h2 id="modelHeading">Anteprima STL</h2><button id="reset" class="link" disabled>Ripristina vista</button></div>
+        <div id="stage" class="stage">
+          <canvas id="canvas" tabindex="0" aria-label="Anteprima tridimensionale. Trascina o usa le frecce per ruotare. Usa la rotella, più o meno per lo zoom."></canvas>
+          <div id="empty" class="empty" role="status">Attendo una scheda prodotto.</div>
+          <div class="stage-caption" id="gesture" hidden>Trascina per ruotare · Scorri per lo zoom</div>
+        </div>
+        <div class="details"><div class="model-top"><div><div class="meta">FILE STL</div><h3 id="filename">Nessun file selezionato</h3></div><a id="download" class="save" aria-disabled="true">Salva STL</a></div>
+          <div class="stats"><div><span>Ingombro X × Y × Z</span><strong id="bounds">—</strong></div><div><span>Triangoli</span><strong id="faces">—</strong></div></div>
+          <p class="status" id="status" role="status"></p>
+        </div>
+      </section>
+    </div>
+    <details class="local" id="localBox"><summary>Usa un file o una cartella CAD locale</summary>
+      <p>Apri uno STL o converti uno STEP in millimetri. Collegando una cartella puoi ritrovare i file per codice articolo. I file restano sul tuo dispositivo.</p>
+      <div class="local-actions"><label class="file-btn">Scegli file<input id="localFile" type="file" accept=".stl,.step,.stp"></label>
+        <label class="file-btn">Collega cartella<input id="localDir" type="file" webkitdirectory multiple></label>
+        <label id="matchesBox" hidden>File per questo codice<select id="matches"></select></label><span id="dirStatus" role="status"></span></div>
+    </details>
+  </main>
+</body>
+</html>
