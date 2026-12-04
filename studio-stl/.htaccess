@@ -1,0 +1,6 @@
+DirectoryIndex index.php
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^index\.html$ ./ [R=302,L]
+RewriteRule ^(studio\.js|studio\.css|viewer\.js|mesh\.js|catalogo\.js|step-worker\.js)$ - [R=404,L]
+</IfModule>

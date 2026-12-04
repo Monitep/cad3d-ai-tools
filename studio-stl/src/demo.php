@@ -1,3 +1,4 @@
+<?php if (!defined('DEMO_DESIGNER_CLUB')) { http_response_code(404); exit; } ?>
 <!doctype html>
 <html lang="it">
 <head>
@@ -6,14 +7,15 @@
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow">
-  <title>Studio STL · CAD3D.Expert</title>
-  <link rel="stylesheet" href="studio.css">
-  <script type="module" src="studio.js"></script>
+  <title>Demo Designer Club · STL dal catalogo web</title>
+  <link rel="stylesheet" href="?asset=studio.css">
+  <script type="module" src="?asset=studio.js"></script>
 </head>
 <body>
-  <header><span class="brand">CAD3D<span>.Expert</span></span><i></i><b>Studio STL</b><button id="splitWindows" disabled>Affianca finestre</button></header>
+  <header><span class="brand">CAD3D<span>.Expert</span></span><i></i><b>Demo Designer Club</b><button id="splitWindows" disabled>Affianca finestre</button><form method="post"><button name="logout" value="1">Esci</button></form></header>
   <main>
-    <h1>Estrattore STL</h1>
+    <h1>Lo STL dal catalogo web</h1>
+    <p class="intro">Questa demo verifica se la tavola 3D del sito provvisorio invia al browser uno STL che si può visualizzare e salvare.</p>
     <form id="lookup">
       <label for="source">Pagina o codice articolo Designer Club</label>
       <div class="search"><input id="source" type="text" autocomplete="off" spellcheck="false" placeholder="Incolla il link della scheda oppure il codice articolo" required><button>Apri scheda</button></div>
@@ -43,11 +45,10 @@
         </div>
       </section>
     </div>
-    <details class="local" id="localBox"><summary>Usa un file o una cartella CAD locale</summary>
-      <p>Apri uno STL o converti uno STEP in millimetri. Collegando una cartella puoi ritrovare i file per codice articolo. I file restano sul tuo dispositivo.</p>
-      <div class="local-actions"><label class="file-btn">Scegli file<input id="localFile" type="file" accept=".stl,.step,.stp"></label>
-        <label class="file-btn">Collega cartella<input id="localDir" type="file" webkitdirectory multiple></label>
-        <label id="matchesBox" hidden>File per questo codice<select id="matches"></select></label><span id="dirStatus" role="status"></span></div>
+    <details class="evidence" id="proof" hidden><summary>Verifica la provenienza del file</summary>
+      <p>La tavola indicata qui sotto ha fornito i byte mostrati in anteprima. Confronta l’impronta SHA-256 con quella del file salvato per verificarne l’identità.</p>
+      <dl><dt>Fonte sul sito provvisorio</dt><dd><a id="originLink" target="_blank" rel="noopener noreferrer"></a></dd>
+        <dt>Dimensione del file</dt><dd id="payloadSize"></dd><dt>SHA-256</dt><dd><code id="digest"></code></dd></dl>
     </details>
   </main>
 </body>

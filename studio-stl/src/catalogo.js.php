@@ -1,3 +1,4 @@
+<?php if (!defined('DEMO_DESIGNER_CLUB')) { http_response_code(404); exit; } ?>
 export const origin = 'https://plasticprongs.pages.dev';
 const productPath = '#/prodotto/';
 export const productUrl = id => origin + '/' + productPath + encodeURIComponent(id);
@@ -6,7 +7,7 @@ const colors = {w:'Bianco', b:'Nero', t:'Trasparente', m:'Metallo'};
 // Leggiamo solo i dati JSON della pagina, senza eseguirne gli script.
 function declaration(html, key) {
   const found = new RegExp('(?:^|\\n)\\s*const\\s+' + key + '\\s*=\\s*([^\\n]+)').exec(html);
-  if (!found) throw new Error('Il catalogo ha cambiato formato. Apri la scheda originale o scegli un file locale.');
+  if (!found) throw new Error('Il formato del catalogo è cambiato. Controlla la scheda originale.');
   return JSON.parse(found[1].trim().replace(/;\s*$/, ''));
 }
 

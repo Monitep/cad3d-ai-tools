@@ -1,3 +1,4 @@
+<?php if (!defined('DEMO_DESIGNER_CLUB')) { http_response_code(404); exit; } ?>
 export function createViewer(canvas) {
   const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
   if(!gl) return null;
