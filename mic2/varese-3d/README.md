@@ -1,0 +1,7 @@
+# Varese 3D – Piazza Monte Grappa
+
+Applicazione statica mobile-first. `index.html` usa MapLibre GL JS e OpenFreeMap/OpenStreetMap. `buildings.b64` contiene GeoJSON gzip/base64 delle unità volumetriche regionali: 2.367 elementi con altezza tra 0,67 e 62,27 m. Estensione interrogata: 8.8215–8.8311 E, 45.8137–45.8211 N. Quattro query spaziali, deduplicazione per OBJECTID; geometrie arrotondate a 7 decimali, altezza/quota a 2; rimosso un elemento senza altezza valida.
+
+Fonte: Regione Lombardia, Tema Edificato del DBGT, revisione metadati 25 agosto 2025, estrazione 5 dicembre 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Metadati ufficiali](https://www.geoportale.regione.lombardia.it/metadati?_detailSheetMetadata_WAR_gptmetadataportlet_identifier=r_lombar:3493af32-587c-4bca-92a4-ea717ea1a617). Endpoint: https://www.cartografia.servizirl.it/arcgis5/rest/services/BaseMap/DBGT_Tema0201_Edificato/MapServer/0/query . Campi UN_VOL_AV (altezza), UN_VOL_QE (quota estrusione). Elaborazione CAD3D.Expert. Basemap © OpenStreetMap contributors, OpenFreeMap e OpenMapTiles.
+
+Modello volumetrico con coperture semplificate, piano di riferimento piatto; non mesh fotogrammetrica né rilievo certificato. Nessuna texture di facciata inventata o ortofoto redistribuita. La mappa usa servizi esterni senza chiave API. Test su Chromium headless con viewport touch 390×844, caricamento dati, cambio colorazione e volo San Vittore riusciti.
