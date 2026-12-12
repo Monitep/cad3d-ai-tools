@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#202c31">
+<title>Cabina 4220 · Costa Smeralda | CAD3D.Expert</title>
+<meta name="description" content="Visita in 3D la cabina esterna 4220 di Costa Smeralda. Ponte 4, Palermo. Ricostruzione indipendente di CAD3D.Expert.">
+<meta property="og:title" content="Cabina 4220 · Costa Smeralda">
+<meta property="og:description" content="Visita la cabina in 3D sul ponte 4, Palermo. Ricostruzione di CAD3D.Expert.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.cad3d.expert/ai/cabina-4220/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a2a34'/%3E%3Cpath d='M4 20L16 15L28 20L24 25H8ZM9 17V11H23V17M14 11V7H18V11' fill='none' stroke='%23ffe0ac' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Manrope;src:url(manrope.woff2)format('woff2');font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--deep:#18252c;--paper:#fffdf6;--gold:#ffda90;--gap:clamp(16px,3.8vw,48px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;position:fixed;inset:0;overflow:hidden;font:500 14px/1.45 Manrope,Arial,sans-serif;color:var(--paper);background:radial-gradient(ellipse at 50% 43%,#4d6265,#1e3039 75%);overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .13s ease}
+canvas:active{cursor:grabbing}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(13,21,26,.61),transparent clamp(120px,24%,232px),transparent 73%,rgba(13,23,26,.41))}
+button{display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #65cfee;outline-offset:3px}
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header,footer{position:absolute;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+header{top:max(env(safe-area-inset-top),clamp(18px,4.2vh,46px));padding:0 max(env(safe-area-inset-left),var(--gap)) 0 var(--gap)}
+header>*:last-child,footer>*:not(#caption){pointer-events:auto}
+header .line{display:flex;gap:8px;align-items:center;font-size:11px;font-weight:800;letter-spacing:2.5px}
+.line svg{width:27px;height:24px;color:var(--gold)}
+h1{font-size:clamp(28px,3vw,42px);letter-spacing:-.05em;line-height:1.16;font-weight:650;margin:5px 0}
+.title{filter:drop-shadow(0 1px 5px #101b2161)}
+.deck{font-size:13px;font-weight:600;letter-spacing:.2px}
+.glas,nav{background:#15242bcb;border:1px solid #ffffff36;box-shadow:0 6px 26px #0f19192b;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tools{display:flex;gap:9px}
+.tools button,#close{height:44px;width:44px;border-radius:50%}
+.tools svg{width:21px;height:21px}
+.tools #overview{width:auto;border-radius:23px;gap:8px;padding:0 17px;font-size:13px;font-weight:700}
+#overview[aria-pressed=true]{color:var(--deep);background:var(--gold)}
+footer{bottom:max(calc(env(safe-area-inset-bottom) + 10px),4vh);align-items:center;flex-direction:column;gap:16px}
+nav{display:flex;padding:5px;max-width:calc(100vw - 20px);border-radius:26px}
+nav button{flex-direction:column;gap:4px;flex:1 1 92px;width:92px;min-width:0;height:65px;font-size:12px;font-weight:650;border-radius:20px;transition:background .22s}
+nav button[aria-pressed=true]{background:var(--gold);color:var(--deep);box-shadow:inset 0 1px 1px #fffa}
+@media(hover:hover){nav button[aria-pressed=false]:hover,.tools button:hover{background:#32464ce8}}
+#caption{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;background:#16252cc9;box-shadow:0 2px 15px #101b2121;border-radius:24px;padding:9px 16px}
+#caption:before{content:'↔';font-size:18px;color:var(--gold);line-height:1}
+#loader{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:17px;text-align:center;background:var(--deep);font-size:15px;z-index:3}
+#loader svg{width:46px;height:42px;color:var(--gold)}
+#loader i{width:135px;height:2px;overflow:hidden;background:#ffffff25}
+#loader i:before{content:'';display:block;width:50%;height:100%;background:var(--gold);animation:m 1.4s infinite ease-in-out alternate}
+@keyframes m{to{transform:translateX(100%)}}
+dialog{background:var(--paper);color:#213037;border:0;border-radius:24px;width:min(410px,93vw);padding:0;max-height:90dvh;box-shadow:0 16px 75px #091a2399}
+dialog::backdrop{background:#14212899;backdrop-filter:blur(6px)}
+article{padding:27px;line-height:1.55}
+h2{font-size:25px;line-height:1.2;letter-spacing:-.04em;margin:0 45px 19px 0}
+#close{position:absolute;top:15px;right:15px;background:#172b3510}
+article p{margin:13px 0}article hr{border:0;border-top:1px solid #15242b26;margin:20px 0}
+article a{color:inherit;text-underline-offset:3px}
+.small{font-size:12px;color:#51616a}
+:fullscreen .enter,:not(:fullscreen)>.exit{display:none}
+.exit{display:none}:fullscreen .exit{display:block}
+@media(max-width:620px){
+ header{top:max(calc(env(safe-area-inset-top) + 10px),22px)}
+ header .line{font-size:9.5px;letter-spacing:1.9px;gap:6px}.line svg{width:23px;height:20px}
+ .deck{font-size:12px}nav button{font-size:11px;height:60px}
+ .tools{gap:7px}.tools button{width:41px;height:41px}.tools #overview{padding:0;width:41px}#topLabel{display:none}
+ footer{bottom:max(calc(env(safe-area-inset-bottom) + 12px),22px)}
+}
+@media(max-width:355px){.tools{gap:5px}.tools button,.tools #overview{width:37px;height:37px}h1{font-size:25px}nav button{font-size:10px}header{padding:0 11px}}
+@media(max-height:500px){
+ header{top:12px;padding:0 max(env(safe-area-inset-left),19px)}.deck{display:none}h1{font-size:23px}.line svg{height:19px}header .line{font-size:9px}
+ footer{bottom:max(8px,env(safe-area-inset-bottom));gap:5px}
+ nav{padding:3px;border-radius:23px}nav button{width:77px;height:46px;font-size:10px;gap:0}nav svg{width:20px;height:20px}
+ #caption{font-size:11px;padding:4px 11px}.tools button{height:39px;width:39px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#pano{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#cube{transform-style:preserve-3d;position:absolute;top:50%;left:50%;height:0;width:0}
+#cube div{position:absolute;width:896px;height:896px;background-image:var(--image);backface-visibility:hidden}
+#cut{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:#24373e}
+@media(orientation:portrait){#cut{width:100dvh;height:100vw;max-width:none;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}}
+.panoramic canvas{opacity:0!important}
+#mode{display:block;font-size:13px;font-weight:650;margin-bottom:16px}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="ship" viewBox="0 0 28 24"><path d="M2 14l12-4 12 4-4.5 6M6.5 20 2 14m12-4v9M6 12.5V6h16v6.5M11 6V2.5h6V6M2 21c2 1.2 4 1.2 6 0s4-1.2 6 0 4 1.2 6 0 4-1.2 6 0"/></symbol></svg>
+<div id="pano" hidden aria-hidden="true"><div id="cube"></div></div><img id="cut" hidden alt="Vista dall’alto della cabina">
+<canvas id="stage" tabindex="0"></canvas>
+<div class="shade"></div>
+<header>
+ <div class="title"><div class="line"><svg><use href="#ship"/></svg>COSTA SMERALDA</div><h1>Cabina 4220</h1><div class="deck">Ponte 4 &nbsp;·&nbsp; Palermo</div></div>
+ <div class="tools">
+  <button class="glas" id="overview" title="Vista della cabina dall’alto" aria-label="Vista della cabina dall’alto"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg><span id="topLabel">Vista 3D</span></button>
+  <button class="glas" id="info" aria-label="Informazioni e comandi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-6M12 7.3v-.2" stroke-width="2.2"/></svg></button>
+  <button class="glas" id="full" aria-label="Schermo intero"><svg viewBox="0 0 24 24"><path class="enter" d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><path class="exit" d="M8 4v5H3m13-5v5h5m0 6h-5v5m-8 0v-5H3"/></svg></button>
+ </div>
+</header>
+<footer>
+ <div id="caption" role="status" hidden></div>
+ <nav aria-label="Punti di visita">
+  <button><svg viewBox="0 0 24 24"><path d="M2 19v-6q0-2 2-2h16q2 0 2 2v6M4 11V6q0-2 2-2h12q2 0 2 2v5M2 16h20M6 11V8h5v3m2 0V8h5v3"/></svg>Letto</button>
+  <button><svg viewBox="0 0 24 24"><path d="M5 10V7q0-3 3-3h8q3 0 3 3v3M5 18v2m14-2v2M5 18q-3 0-3-3v-3a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v3q0 3-3 3z"/></svg>Salotto</button>
+  <button><svg viewBox="0 0 24 24"><path d="M3 19q2-2 4.5 0t4.5 0 4.5 0 4.5 0M2 15h20M7 15a5 5 0 1 1 10 0M12 3v3M4 7l2 2m14-2-2 2"/></svg>Finestra</button>
+  <button><svg viewBox="0 0 24 24"><path d="M3 20V6q0-3 3-3h5q4 0 4 4M9 12a6 5 0 0 1 12 0zm2 3v1m4-1v1m4-1v1m-8 3v1m4-1v1m4-1v1"/></svg>Bagno</button>
+  <button><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V4h13v17m-3 0V6L5 4m7 9v1"/></svg>Ingresso</button>
+ </nav>
+</footer>
+<dialog aria-labelledby="tit"><article>
+ <button id="close" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+ <h2 id="tit">Esplora la cabina</h2>
+ <p><b>Trascina</b> per guardarti intorno. <span id="walk">Tocca il pavimento per avanzare o scegli una delle cinque viste. Allarga due dita per avvicinarti.</span></p>
+ <p id="bird">Il <b>cubo</b> apre la vista dall’alto. Trascina per ruotare la cabina e tocca di nuovo il cubo per rientrare.</p>
+ <p class="small" id="keys">Da computer puoi muoverti con W A S D, orientarti con le frecce e usare la rotellina per lo zoom.</p>
+ <a id="mode" href="?panorama">Passa alla modalità panoramica</a><hr><b>Cabina 4220 · Costa Smeralda</b>
+ <p class="small">Ricostruzione indipendente da un filmato della cabina e dalle piante pubbliche. Le misure e alcune finiture sono stimate. Il decoro dietro la TV è reinterpretato. Gli affacci sul mare derivano dal filmato.</p>
+ <p class="small"><a href="https://cruisesheet.com/cruise-lines/costa/smeralda/cabin/4220" target="_blank" rel="noopener noreferrer">Posizione sul ponte</a> &nbsp;·&nbsp; <a href="https://cruisedeckplans.com/ships/category-detail.php?c=2932&amp;ship=Costa-Smeralda" target="_blank" rel="noopener noreferrer">Cabine esterne</a></p>
+ <a href="https://www.cad3d.expert/" rel="noopener" target="_blank"><b>CAD3D.Expert</b></a>
+</article></dialog>
+<div id="loader"><svg><use href="#ship"/></svg><div>Preparazione della cabina</div><i></i><noscript>Attiva JavaScript per esplorare il modello.</noscript></div>
+<script defer src="visita.js"></script>
+</body></html>
