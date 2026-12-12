@@ -115,7 +115,7 @@ if(initial){
    const [px,py,a]=anchorAt(shape,dist,scale,x,y,rotation);
    if(str!==" "){
     const phi=a+(flipped?Math.PI:0),size=Math.min(n*.81,15.8)*scale/100;
-    const raised=smallSign(str)||base(str)==="E";
+    const raised=smallSign(str)||/^[EL]$/.test(base(str));
     // A small gap from the edge of the large stroke keeps the glyph legible.
     const lift=raised?scale*.0083+Math.max(3,Math.min(7,size*.075)):0;
     placed.push({str,x:px+Math.sin(phi)*lift,y:py-Math.cos(phi)*lift,a:phi,size,i:i+1,d:dist,box:glyphBox(str).b,lift});
