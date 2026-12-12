@@ -147,8 +147,9 @@ let renderer,groups={},which=0,state=[...views[0]],overview=false,az=-.32,el=1.0
 let frame=0,tween=null,ready=false,low=matchMedia('(prefers-reduced-motion: reduce)').matches
 const held=new Set(),topBtn=$('#overview'),info=$('#info'),dialog=$('dialog')
 let simple=new URLSearchParams(location.search).has('panorama')
-const pano=$('#pano'),cube=$('#cube')
-let prev=-1
+// Proiezione prospettica su Canvas 2D delle sei facce renderizzate dal modello
+let prev=-1,faceSet=null,active=-1,refresh
+const pano=$('#pano'),surface=pano.getContext('2d',{alpha:false})
 function panoramaMode(){
  simple=true
  stage.width=1;stage.height=1;stage.style.opacity=0
@@ -158,13 +159,6 @@ function panoramaMode(){
  $('#keys').textContent='In modalità panoramica puoi cambiare posizione con i tasti da 1 a 5, orientarti con le frecce e usare la rotellina per lo zoom.'
  $('#mode').href='./'
  $('#mode').textContent='Prova la modalità 3D'
- for(let i=0;i<6;i++){
-  let el=document.createElement('div')
-  let turn=i<4?'rotateY('+(-90*i)+'deg)':'rotateX('+(i===4?-90:90)+'deg)'
-  el.style.transform='translate(-50%, -50%) '+turn+' translateZ(-446.8px)'
-  el.style.backgroundPosition=-(i%3)*896+'px '+(i<3?0:-896)+'px'
-  cube.appendChild(el)
- }
  addEventListener('resize',()=>{eye.aspect=stage.clientWidth/stage.clientHeight;request()})
  eye.aspect=stage.clientWidth/stage.clientHeight
  ready=true;mark();request()
@@ -176,18 +170,55 @@ function renderPano(){
   let img=new Image(),url='./pano/'+k+'.webp'
   img.onload=()=>{
    if(k!==prev)return
-   if(k!==5)cube.style.setProperty('--image','url("'+url+'")')
-   else $('#cut').src=url
+   if(k!==5){
+    let temp=document.createElement('canvas'),c=temp.getContext('2d',{willReadFrequently:true,alpha:false})
+    temp.width=img.width;temp.height=img.height
+    c.drawImage(img,0,0)
+    faceSet=new Uint32Array(c.getImageData(0,0,img.width,img.height).data.buffer)
+    temp.width=temp.height=1
+   }else $('#cut').src=url
    $('#cut').hidden=k!==5;pano.hidden=k===5
-   loader.hidden=true
+   loader.hidden=true;active=k;request()
    if(!document.body.classList.contains('ready')){document.body.classList.add('ready');hint('Trascina per guardarti intorno',3900)}
   }
-  img.onerror=()=>{loader.hidden=false;loader.innerHTML='<div>Impossibile caricare la vista.</div><button onclick="location.reload()">Riprova</button>'}
+  img.onerror=()=>{if(prev!==k)return;loader.hidden=false;loader.innerHTML='<div>Impossibile caricare la vista.</div><button onclick="location.reload()">Riprova</button>'}
   img.src=url
  }
- let f=stage.clientHeight/(2*Math.tan(eye.fov*pi/360))
- pano.style.perspective=f+'px'
- cube.style.transform='translateZ('+f+'px) rotateX('+state[4]+'rad) rotateY('+state[3]+'rad)'
+ if(k!==active||overview||!faceSet)return
+ clearTimeout(refresh)
+ let moving=pointers.size>0||held.size>0
+ if(moving)refresh=setTimeout(()=>{if(!pointers.size&&!held.size)request()},140)
+ let w=stage.clientWidth,h=stage.clientHeight
+ const ratio=Math.min(devicePixelRatio,Math.sqrt((moving?246000:1740000)/(w*h)))
+ w=Math.round(w*ratio);h=Math.round(h*ratio)
+ if(pano.width!==w||pano.height!==h){pano.width=w;pano.height=h}
+ const frame=surface.createImageData(w,h),pixels=new Uint32Array(frame.data.buffer),data=faceSet
+ const cy=cos(state[3]),sy=sin(state[3]),cp=cos(state[4]),sp=sin(state[4]),r=2*Math.tan(eye.fov*pi/360)/h
+ const abs=Math.abs
+ for(let y=0,i=0;y<h;y++){
+  const py=(h*.5-y-.5)*r,Y=py*cp+sp,ay=abs(Y),q=py*sp-cp
+  for(let x=0;x<w;x++,i++){
+   const px=(x+.5-w*.5)*r,X=px*cy-q*sy,Z=px*sy+q*cy,ax=abs(X),az=abs(Z)
+   let off,u,v,d
+   if(az>=ax&&az>=ay){
+    d=448/az;off=Z<0?0:1792;u=Z<0?X:-X;v=-Y
+   }else if(ax>=ay){
+    d=448/ax;off=X>0?896:896*2688;u=X>0?Z:-Z;v=-Y
+   }else{
+    d=448/ay;off=896*2688+(Y>0?896:1792);u=X;v=Y>0?-Z:Z
+   }
+   u=min(894.999,max(0,447.5+u*d));v=min(894.999,max(0,447.5+v*d))
+   let ix=u|0,iy=v|0,base=off+ix+2688*iy
+   if(moving){pixels[i]=data[base];continue}
+   let a=((u-ix)*16)|0,b=((v-iy)*16)|0
+   let aa=(16-a)*(16-b),ab=a*(16-b),ba=b*(16-a),bb=a*b
+   let one=data[base],two=data[base+1],three=data[base+2688],four=data[base+2689]
+   let rb=((one&16711935)*aa+(two&16711935)*ab+(three&16711935)*ba+(four&16711935)*bb)>>>8
+   let g=((one&65280)*aa+(two&65280)*ab+(three&65280)*ba+(four&65280)*bb)>>>8
+   pixels[i]=4278190080|(rb&16711935)|(g&65280)
+  }
+ }
+ surface.putImageData(frame,0,0)
 }
 
 async function illumination(){
@@ -428,7 +459,7 @@ stage.onpointermove=e=>{
 }
 stage.onpointerup=e=>{
  if(pointers.has(e.pointerId)&&!drag&&performance.now()-t0<480)tap(e.clientX,e.clientY)
- pointers.delete(e.pointerId)
+ pointers.delete(e.pointerId);if(simple)request()
 }
 stage.onlostpointercapture=stage.onpointercancel=e=>pointers.delete(e.pointerId)
 stage.onwheel=e=>{e.preventDefault();tween=null;hint();zoom(Math.exp(-.001*e.deltaY))}
@@ -449,7 +480,7 @@ addEventListener('keydown',e=>{
  if(e.key==='Escape'&&overview)topBtn.click()
  if(e.key==='+')zoom(1.11);if(e.key==='-')zoom(.91)
 })
-addEventListener('keyup',e=>held.delete(e.code));addEventListener('blur',()=>held.clear())
+addEventListener('keyup',e=>{held.delete(e.code);if(simple)request()});addEventListener('blur',()=>held.clear())
 info.onclick=()=>{hint();held.clear();dialog.showModal()}
 $('#close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}

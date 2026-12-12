@@ -79,17 +79,15 @@ article a{color:inherit;text-underline-offset:3px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #pano{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#cube{transform-style:preserve-3d;position:absolute;top:50%;left:50%;height:0;width:0}
-#cube div{position:absolute;width:896px;height:896px;background-image:var(--image);backface-visibility:hidden}
 #cut{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:#24373e}
 @media(orientation:portrait){#cut{width:100dvh;height:100vw;max-width:none;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}}
-.panoramic canvas{opacity:0!important}
+.panoramic #stage{opacity:0!important}
 #mode{display:block;font-size:13px;font-weight:650;margin-bottom:16px}
 </style>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="ship" viewBox="0 0 28 24"><path d="M2 14l12-4 12 4-4.5 6M6.5 20 2 14m12-4v9M6 12.5V6h16v6.5M11 6V2.5h6V6M2 21c2 1.2 4 1.2 6 0s4-1.2 6 0 4 1.2 6 0 4-1.2 6 0"/></symbol></svg>
-<div id="pano" hidden aria-hidden="true"><div id="cube"></div></div><img id="cut" hidden alt="Vista dall’alto della cabina">
+<canvas id="pano" hidden aria-hidden="true"></canvas><img id="cut" hidden alt="Vista dall’alto della cabina">
 <canvas id="stage" tabindex="0"></canvas>
 <div class="shade"></div>
 <header>
@@ -122,5 +120,5 @@ article a{color:inherit;text-underline-offset:3px}
  <a href="https://www.cad3d.expert/" rel="noopener" target="_blank"><b>CAD3D.Expert</b></a>
 </article></dialog>
 <div id="loader"><svg><use href="#ship"/></svg><div>Preparazione della cabina</div><i></i><noscript>Attiva JavaScript per esplorare il modello.</noscript></div>
-<script defer src="visita.js"></script>
+<script defer src="visita.js?v=2"></script>
 </body></html>

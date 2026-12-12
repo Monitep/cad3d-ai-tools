@@ -2,7 +2,7 @@
 
 Applicazione statica autonoma in `/ai/cabina-4220/`. Modello basato sul video della cabina, sulla [posizione sul ponte](https://cruisesheet.com/cruise-lines/costa/smeralda/cabin/4220) e sulle [cabine esterne](https://cruisedeckplans.com/ships/category-detail.php?c=2932&ship=Costa-Smeralda). Le proporzioni sono ricostruite a vista. Il disegno dietro la TV è un’interpretazione della decorazione architettonica. L’unico fotogramma utilizzato mostra il mare, senza persone. Tenere il filmato originale fuori dal repository.
 
-Il pacchetto pubblicato contiene già il codice compilato, le luci precalcolate e cinque panorami di riserva. Tutte le risorse necessarie sono locali. La visita parte in WebGL 2 e passa alla versione CSS se necessario. Per provare direttamente i panorami aggiungere `?panorama` all’URL.
+Il pacchetto pubblicato contiene già il codice compilato, le luci precalcolate e cinque panorami di riserva. Tutte le risorse necessarie sono locali. La visita parte in WebGL 2 e passa alla versione Canvas 2D se necessario. Per provare direttamente i panorami aggiungere `?panorama` all’URL.
 
 ## Manutenzione
 

@@ -4,7 +4,7 @@ with sync_playwright() as pp:
  b=pp.chromium.launch(args=['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
  p=b.new_page(viewport={'width':960,'height':640})
  p.on('pageerror',lambda e: print(e.stack,flush=True))
- p.route("**/visita.js",lambda rt:rt.fulfill(path="shot.js",content_type="text/javascript"))
+ p.route("**/visita.js*",lambda rt:rt.fulfill(path="shot.js",content_type="text/javascript"))
  p.goto('http://127.0.0.1:8304/')
  p.wait_for_selector("body.ready")
  for i in range(6):
