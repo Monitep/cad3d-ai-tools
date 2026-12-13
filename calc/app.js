@@ -84,7 +84,7 @@ document.addEventListener('keydown',e=>{if(model===3||dlg.open||e.metaKey||e.ctr
  if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();move(k==='ArrowLeft'?-1:1);return}
  if(k==='Backspace'){e.preventDefault();press('DEL');return}
  if(k.length===1&&/[\w.,+*/^!%()\[\] -]/.test(k)){e.preventDefault();put(k==='-'?'−':k)}})
-render(model);mode()
+render(location.hash==='#grafica'?3:model);mode()
 function list(s){return s.trim().split(/[ ,;]+/).map(x=>real(calc(x)))}
 function real(x){if(typeof x!=='number'||!Number.isFinite(x))throw Error('Inserisci numeri reali');return x}
 function matrix(s){let a=s.split(';').map(list);if(a.some(r=>r.length!==a[0].length)||a.length>10||a[0].length>10)throw Error('Controlla le dimensioni della matrice');return a}
