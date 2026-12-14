@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#191817"><title>TI-59 · Programmabile | CAD3D.Expert</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:8px;background:radial-gradient(ellipse at 38% 30%,#49433b,transparent 73%),#171717;color:#eee9d9;font:15px Arial,sans-serif}
+body:before,.case:after{content:'';position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");opacity:.13;border-radius:inherit}
+main{width:min(96vw,45dvh,510px);container-type:inline-size}
+button{color:inherit;font:inherit;cursor:pointer;background:transparent;border:0;padding:0;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+.case{position:relative;background:linear-gradient(100deg,#333435 0%,#1f2021 3%,#141414 95%,#2b2b2b 98%,#111);border-radius:4cqw 4cqw 3cqw 3cqw;padding:3cqw 3.2cqw 4cqw;box-shadow:inset 1px 2px 2px #ffffff42,inset -2px -2px 3px #000b,0 1.8cqw #111,0 2cqw 2cqw #0009,4cqw 6cqw 9cqw #0009}
+.head{background:linear-gradient(#1b1b1a,#101010);padding:0 1.4cqw 2cqw;border-radius:2cqw;box-shadow:0 1px #ffffff35,inset 0 0 1cqw black}
+.top{display:flex;align-items:center;height:8cqw;gap:2cqw;padding:0 2cqw;color:#c6bbab;font:bold 2.45cqw Arial;letter-spacing:.18cqw}
+#power{width:13cqw;height:4.7cqw;background:#080808;border-radius:.9cqw;box-shadow:0 1px 1px #ffffff44,inset 0 1px 2px black;padding:.35cqw}
+#power:after{content:"";display:block;width:6cqw;height:100%;margin-left:auto;background:repeating-linear-gradient(90deg,#424343,#212122 .7cqw,#666 .95cqw);box-shadow:0 0 2px #000;border-radius:.45cqw}
+.off #power:after{margin:0}.off .lights{visibility:hidden}
+.top i{margin-left:auto;display:block;width:43cqw;height:1.9cqw;border-radius:1cqw;background:#040404;box-shadow:0 1px #ffffff36,inset 0 -.5cqw #272320}
+.glass{position:relative;border-radius:1.6cqw;background:linear-gradient(110deg,#ffbbaa13,transparent 60%),linear-gradient(#31080a,#52090d 42%,#360204 43%,#250405);box-shadow:inset 0 1cqw 2cqw #090000,0 1px 2px #ffffff36,0 -1px 2px #000;padding:2cqw 3cqw}
+.logo{display:flex;align-items:center;gap:1.3cqw;color:#f0e2c8;font:bold small-caps 4.1cqw Georgia,serif;letter-spacing:.1cqw;text-shadow:0 1px 1px black}
+.logo svg{width:5.3cqw;height:5.2cqw;fill:currentColor}
+#led{width:100%;height:13.6cqw;display:block;filter:drop-shadow(0 0 .45cqw #ff1b10) drop-shadow(0 0 1.5cqw #fa1e1188)}
+#state{display:flex;height:4cqw;color:#ff8c76;letter-spacing:.09cqw;gap:2.4cqw;align-items:center;font:bold 2.7cqw monospace}
+#state span:last-child{margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#card{width:100%;display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(#c89c5d,#f9daa1 16%,#f3d09a 88%,#bd9057);border-radius:.7cqw;box-shadow:0 0 0 .6cqw #090909,0 .7cqw .6cqw #fff3;margin-top:3cqw;color:#41331f;height:13cqw;overflow:hidden}
+#card b{grid-column:span 5;font:bold 2.6cqw/5cqw monospace;letter-spacing:.25cqw;border-bottom:1px solid #6c4a24;background:#fff2}
+#card span{font:italic 600 3.4cqw/7.6cqw Georgia;border-right:1px solid #7d613d;overflow:hidden;white-space:nowrap}
+#card span:last-child{border:0}
+.panel{margin-top:2cqw;background:linear-gradient(110deg,#303433,#202323);box-shadow:inset 0 0 0 .44cqw #8c887c,inset 0 0 0 1.05cqw #212221,inset 0 0 0 1.3cqw #6a6b60,0 -.6cqw .5cqw #090909;border-radius:1.3cqw;padding:2.5cqw 4cqw 2cqw}
+#keys{display:grid;grid-template-columns:repeat(5,1fr);gap:1.15cqw 2.1cqw}
+.key{display:flex;flex-direction:column;align-items:center;min-width:0}
+.key span{height:5cqw;font:600 3.1cqw/5cqw Arial;color:#c4c0af;white-space:nowrap;text-shadow:0 1px #111}
+.key b{display:grid;place-items:center;height:7.7cqw;width:90%;background:linear-gradient(175deg,#796348 0%,#534331 16%,#483928 72%,#5f4c38);color:#fff3d3;font-size:3.85cqw;border-radius:.75cqw;box-shadow:inset 0 .35cqw .45cqw #fff3,inset .26cqw 0 .24cqw #fff2,inset -.3cqw -.42cqw .45cqw #0004,0 .63cqw #281f16,0 0 0 .6cqw #0f1010,.6cqw 1cqw .83cqw #000a;text-shadow:0 1px #0006;transition:transform 55ms}
+.key.gold b{background:linear-gradient(170deg,#ffcf64,#eba632 72%,#ffb334);color:#251b11;text-shadow:none}
+.key.num b{background:linear-gradient(175deg,#fff9df,#e3d6b7 74%,#f6ead1);color:#191b1c;text-shadow:none}
+.key.big b{width:100%;font-size:5.4cqw}.key.big:last-child b{font-size:6cqw}
+.key:active b,.key.down b{transform:translateY(.55cqw);filter:brightness(.86)}
+.shift .key span,.key.lit span{color:#ffd275;text-shadow:0 0 2cqw #efac4366}.key.lit b{box-shadow:0 0 0 .45cqw #ffbf54,0 0 1.7cqw orange}
+footer{text-align:right;font-size:3.7cqw;letter-spacing:.12cqw;color:#b9b29f;line-height:3.8cqw;margin:2.2cqw 1cqw .5cqw}footer small{display:block;font-size:3cqw}
+nav{display:flex;justify-content:space-around;align-items:center;margin-top:4cqw;height:9cqw;font-size:3.4cqw;color:#eee9da}
+nav button,nav a{display:flex;align-items:center;gap:1.4cqw;color:inherit;text-decoration:none;padding:1.5cqw}nav svg{width:4cqw;height:4cqw;stroke:#e7bf80;fill:none;stroke-width:1.7}
+dialog{background:#242727;color:#f0ebdc;max-height:88dvh;border:1px solid #716e62;border-radius:18px;width:min(94vw,490px);padding:20px;box-shadow:0 20px 70px #000b;line-height:1.55}
+dialog::backdrop{background:#100e0cd9}dialog button,dialog a,dialog input{display:inline-block;background:#414544;color:inherit;border:0;font:inherit;text-decoration:none;border-radius:8px;padding:10px 12px;margin:3px;max-width:100%}dialog button:hover{background:#585d5b}dialog b,dialog h2{color:#ffc669}dialog h2{margin:4px 0 15px}pre{max-height:35dvh;overflow:auto;background:#f5e6c6;color:#352916;padding:12px;border-radius:5px;font:15px/1.5 monospace;white-space:pre-wrap}#close{float:right}dialog input{background:#161817}
+@media(min-aspect-ratio:6/5) and (max-height:600px){
+ main{width:min(96vw,145dvh)}.case{display:grid;grid-template-columns:43% 54%;gap:3%;padding:2cqw}.head,.panel{container-type:inline-size;margin:0}.head{align-self:center;padding:1cqw}.panel{padding:1cqw 1.7cqw}.key span{height:4cqw;line-height:4cqw}.key b{height:7cqw}nav{position:absolute;bottom:4%;left:2%;width:41%;font-size:1.95cqw;height:5cqw}nav svg{width:2cqw;height:2cqw}nav button,nav a{gap:.6cqw;padding:0}main{position:relative}
+}
+</style></head>
+<body><main><div class="case">
+<div class="head"><div class="top">OFF<button id="power" aria-label="Accensione" aria-pressed="true"></button>ON<i></i></div>
+<div class="glass"><div class="logo"><svg viewBox="0 0 55 54"><path d="M1 22h14V4h14v11l10 2 9-2 2 16-9 5-6 7 3 10-10-4-9-15-6-2-3 5z"/><path fill="#410509" d="M23 13h4l-1 5h4l-1 4h-4l-2 11h4l-1 4h-5q-4 0-3-5l2-10h-3l1-4h3zm9 5h5l-4 19h-5zm1-7h5l-1 5h-5z"/></svg>Texas Instruments</div>
+<div class="lights"><svg id="led" viewBox="0 0 336 42" role="img"></svg><div id="state"></div></div></div>
+<button id="card" aria-label="Schede programma"></button></div>
+<div class="panel"><div id="keys"></div><footer>TI Programmable <b>59</b><small>Solid State Software</small></footer></div></div>
+<nav><button id="program"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h5"/></svg>Schede</button><button id="paper"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6z"/></svg>Nastro</button><button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v2m0 2v2"/></svg>Guida</button><a href="../calc/">CALC</a></nav></main>
+<dialog><button id="close">✕</button><h2></h2><div id="content"></div></dialog>
+<script src="ti59.js"></script></body></html>
