@@ -38,8 +38,8 @@ h2{font-size:21px;margin:9px 0 23px}.grid{display:grid;grid-template-columns:1fr
 @media(min-aspect-ratio: 6/5) and (max-height:600px){main{width:min(96vw,149dvh)}article{display:grid;grid-template-columns:45% 52%;column-gap:3%;padding:1.4cqw 3cqw 2.5cqw}nav{width:48%;margin:0 auto 1cqw;padding:.5cqw}nav button{font-size:1.8cqw;height:5cqw}nav i{width:2cqw;height:3cqw}.top{font-size:50%;container-type:inline-size;align-self:center}.keys{container-type:inline-size}.row{height:18cqw}#nums{margin-top:1cqw}.k span{font-size:3cqw}}
 .pad button:nth-child(even){font-size:4.5cqw}
 @media(min-aspect-ratio: 6/5) and (max-height:600px){main{width:min(96vw,148dvh)}article{padding-left:2cqw;padding-right:2cqw}.top{align-self:stretch;display:flex;flex-direction:column;justify-content:center}.row>button{height:13cqw;font-size:3.3cqw}.lcd{height:43cqw}#exp{height:14cqw}#res{height:20cqw}.status{height:9cqw}.row{height:22cqw}}
-</style><link rel="stylesheet" href="graph.css">
-<main><nav aria-label="Modello"></nav><article><div class=top><header><div><strong></strong><small></small></div><aside></aside></header>
+</style><link rel="stylesheet" href="graph.css?v=59">
+<main><nav aria-label="Modello"></nav><iframe id="vintage" title="Texas Instruments TI-59 programmabile" hidden></iframe><article hidden><div class=top><header><div><strong></strong><small></small></div><aside></aside></header>
 <section><div class=lcd><div class=status><button id=angle>DEG</button><button id=fmt>Norm</button><div id=mode></div><button onclick="panel('Cronologia')" aria-label=Cronologia>↶</button></div><input id=exp aria-label=Espressione autocomplete=off spellcheck=false inputmode=none><output id=res aria-live=polite>0</output></div></section>
 <div class=brand></div>
 <div class=row><button onclick="toggleShift()">SHIFT</button><button onclick="panel('Memoria')">VAR</button><div class=pad><button onclick="hist(1)">▲</button><button onclick="move(-1)">◂</button><button onclick="equal()">OK</button><button onclick="move(1)">▸</button><button onclick="hist(-1)">▼</button></div><button onclick="panel()">MENU</button><button onclick="panel('Funzioni')">ƒ(x)</button></div></div>
@@ -52,5 +52,5 @@ h2{font-size:21px;margin:9px 0 23px}.grid{display:grid;grid-template-columns:1fr
 </div>
 </main>
 <dialog><button style="float:right" onclick="dlg.close()">✕</button><h2></h2><div id=body></div><pre id=out></pre></dialog>
-<script src="math.js"></script><script src="app.js"></script>
+<script src="math.js"></script><script src="app.js?v=59"></script>
 <script src="graph.js"></script></html>
