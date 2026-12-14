@@ -4,12 +4,41 @@ let model=4,shift=false,done=false,angle='DEG',format='Norm',historyList=[],hi=-
 try{historyList=JSON.parse(localStorage.trioH||'[]');}catch{}
 // Mantieni gli indici già salvati, anche per la Casio (0).
 try{const prior=localStorage.getItem('trio');if(/^[0-4]$/.test(prior))model=Number(prior)}catch{}
+const chooser=$('#chooser')
+function chooseModel(){
+ chooser.showModal()
+ $('#options .on')?.focus()
+}
+for(const trigger of document.querySelectorAll('.switch'))trigger.onclick=chooseModel
+$('.dismiss').onclick=()=>chooser.close()
+chooser.onclick=e=>{
+ if(e.target!==chooser)return
+ const r=chooser.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)chooser.close()
+}
 const vintage=$('#vintage')
 vintage.onload=()=>{
  const page=vintage.contentDocument
  if(!page)return
  const css=page.createElement('style')
- css.textContent='body{background:transparent;padding:4px}body:before,nav a{display:none}main{width:min(96vw,45.5dvh,510px)}@media(min-aspect-ratio:6/5) and (max-height:600px){main{width:min(96vw,149dvh)}}'
+ css.textContent=`
+ body{background:transparent;padding:4px}
+ body:before,nav a{display:none}
+ nav button:first-child{color:#ffd084;font-weight:bold}
+ @media(max-aspect-ratio:6/5),(min-height:601px){
+  main{width:min(96vw,51dvh,510px)}
+  #keys{height:min(123.5cqw,calc(100dvh - 90cqw - 10px));grid-template-rows:repeat(9,minmax(0,1fr));row-gap:min(1.15cqw,0.42dvh)}
+  .key{min-height:0}
+  .key span{height:39%;line-height:1;display:grid;align-items:center}
+  .key b{height:60%}
+ }
+ @media(min-aspect-ratio:6/5) and (max-height:600px){main{width:min(96vw,149dvh)}}
+ `
+ const trigger=page.createElement('button')
+ trigger.textContent='Modelli ▾'
+ trigger.setAttribute('aria-haspopup','dialog')
+ trigger.onclick=chooseModel
+ page.querySelector('nav').prepend(trigger)
  page.head.append(css)
  if(model===4)vintage.contentWindow.focus()
 }
@@ -19,7 +48,10 @@ models.push(['TI-59','Texas Instruments','TI-59','#','#98623d','vintage'])
 models[1][0]='TI-30X'
 for(const i of [4,0,1,2,3]){
  const [name,,title,,color]=models[i]
- const b=button($('nav'),name,()=>render(i))
+ const b=button($('#options'),['Casio fx-991CW','TI-30X Pro','Sharp EL-W506T','Grafica G4','TI-59 Programmabile'][i],()=>{
+  chooser.close()
+  if(i!==model)render(i)
+ })
  b.dataset.model=i;b.title=title
  b.insertAdjacentHTML('afterbegin','<i style="--sw:'+color+'"></i>')
 }
@@ -35,7 +67,7 @@ function render(i){
  document.body.classList.toggle('retro',i===4)
  document.body.classList.remove('expanded')
  $('#graph').hidden=i!==3;$('article').hidden=i>=3;vintage.hidden=i!==4
- for(const b of $('nav').children){
+ for(const b of $('#options').children){
   const selected=Number(b.dataset.model)===i
   b.classList.toggle('on',selected);b.setAttribute('aria-pressed',selected)
  }
@@ -108,7 +140,7 @@ function press(k){
  }catch{show('Dato non valido')}
 }
 exp.oninput=preview;exp.onclick=()=>done=false
-document.addEventListener('keydown',e=>{if(model>=3||dlg.open||e.metaKey||e.ctrlKey||e.altKey)return;let k=e.key;if(k==='Enter'||k==='='){e.preventDefault();equal();return}
+document.addEventListener('keydown',e=>{if(chooser.open||model>=3||dlg.open||e.metaKey||e.ctrlKey||e.altKey)return;let k=e.key;if(k==='Enter'||k==='='){e.preventDefault();equal();return}
  if(k==='Escape'){press('AC');return}
  if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();hist(k==='ArrowUp'?1:-1);return}
  if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();move(k==='ArrowLeft'?-1:1);return}
