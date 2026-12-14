@@ -42,3 +42,25 @@ body:not(.g4) nav button:last-child i{height:3cqw;width:3cqw}
 .tray{grid-column:2;grid-row:1/4;max-height:calc(100dvh - 80px);overflow:auto}
 }
 @media(max-width:365px){#graph{padding:6px}.actions{gap:3px}.g4 nav button{font-size:12px}#graph .actions button{font-size:10px}}
+/* Cinque modelli, un unico selettore */
+body.retro{background:radial-gradient(ellipse at 38% 30%,#49433b,transparent 73%),#171717}
+.retro main{width:min(calc(100vw - 12px),940px);height:calc(100dvh - max(6px,env(safe-area-inset-top)) - max(6px,env(safe-area-inset-bottom)));display:flex;flex-direction:column}
+#vintage{border:0;width:100%;flex:1;min-height:0;display:block}
+body:not(.g4) nav,.g4 nav{max-width:510px;margin-inline:auto;gap:1px}
+body.retro nav,.g4 nav{width:min(100%,max(350px,48dvh));padding:4px;margin:0 auto 4px;border-radius:16px}
+body.retro nav button,.g4 nav button{height:40px;font-size:clamp(11px,3vw,15px);border-radius:12px;gap:5px}
+body.retro nav i,.g4 nav i{width:15px;height:23px;border-radius:3px}
+body.retro nav button:last-child i,.g4 nav button:last-child i{width:18px;height:18px}
+nav button{white-space:nowrap;min-width:0;gap:1cqw;font-size:3.05cqw}
+nav button:first-child i{background:#332c26;box-shadow:inset 0 0 0 1px #b19d80}
+nav button:first-child i:before{background:#fa513e}
+nav button:first-child i:after{background:radial-gradient(circle,#ffd47e 52%,transparent 60%) 0 0/33% 33%}
+.retro nav button.on{background:linear-gradient(#655647,#483d33);color:#ffe3af}
+@media(max-width:390px){body.retro nav button,.g4 nav button{font-size:11px;gap:3px}}
+@media(max-width:340px){nav i{display:none}}
+@media(min-aspect-ratio:6/5) and (max-height:600px){
+ body:not(.g4):not(.retro) nav{width:72%}
+ body.retro nav,.g4 nav{width:min(95%,460px);padding:3px}
+ body.retro nav button,.g4 nav button{height:29px;font-size:12px;gap:4px}
+ body.retro nav button i,.g4 nav button i{height:19px;width:13px}
+}

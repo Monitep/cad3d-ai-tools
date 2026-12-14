@@ -1,10 +1,28 @@
 const $=s=>document.querySelector(s), exp=$('#exp'),res=$('#res'),dlg=$('dialog'),body=$('#body'),out=$('#out'),m=math;
 const models=[['Casio','CASIO','fx-991CW','ClassWiz','#eeeae0',''],['TI','Texas Instruments','TI-30X Pro','MathPrint','#4382aa','ti'],['Sharp','SHARP','EL-W506T','WriteView','#575b65','sh']]
-let model=0,shift=false,done=false,angle='DEG',format='Norm',historyList=[],hi=-1,vars={Ans:0,A:0,B:0,C:0,D:0,E:0,F:0,M:0,x:0,y:0},last=0
-try{historyList=JSON.parse(localStorage.trioH||'[]');model=+localStorage.trio||0}catch{}
+let model=4,shift=false,done=false,angle='DEG',format='Norm',historyList=[],hi=-1,vars={Ans:0,A:0,B:0,C:0,D:0,E:0,F:0,M:0,x:0,y:0},last=0
+try{historyList=JSON.parse(localStorage.trioH||'[]');}catch{}
+// Mantieni gli indici già salvati, anche per la Casio (0).
+try{const prior=localStorage.getItem('trio');if(/^[0-4]$/.test(prior))model=Number(prior)}catch{}
+const vintage=$('#vintage')
+vintage.onload=()=>{
+ const page=vintage.contentDocument
+ if(!page)return
+ const css=page.createElement('style')
+ css.textContent='body{background:transparent;padding:4px}body:before,nav a{display:none}main{width:min(96vw,45.5dvh,510px)}@media(min-aspect-ratio:6/5) and (max-height:600px){main{width:min(96vw,149dvh)}}'
+ page.head.append(css)
+ if(model===4)vintage.contentWindow.focus()
+}
 function button(parent,label,fn,cl=''){let b=document.createElement('button');b.type='button';b.className=cl;b.textContent=label;b.onclick=fn;parent.append(b);return b}
 models.push(['Grafica','CALC','G4','Grafica','#37dec1','g4'])
-models.forEach(([name,,,,color],i)=>{let b=button($('nav'),name,()=>render(i));b.insertAdjacentHTML('afterbegin','<i style="--sw:'+color+'"></i>');b.title=models[i][2]})
+models.push(['TI-59','Texas Instruments','TI-59','#','#98623d','vintage'])
+models[1][0]='TI-30X'
+for(const i of [4,0,1,2,3]){
+ const [name,,title,,color]=models[i]
+ const b=button($('nav'),name,()=>render(i))
+ b.dataset.model=i;b.title=title
+ b.insertAdjacentHTML('afterbegin','<i style="--sw:'+color+'"></i>')
+}
 const rows=[
 'a⁄b|÷|aᵇ⁄c|mixed √|sqrt(|∛|cbrt( x²|^2|x³|^3 xʸ|^|ⁿ√|nthRoot( log|log10(|10ˣ|10^( ln|ln(|eˣ|e^(',
 '(-)|−|abs|abs( °′″|DMS|∠|polar( hyp|Hyperboliche|arg|arg( sin|sin(|sin⁻¹|asin( cos|cos(|cos⁻¹|acos( tan|tan(|tan⁻¹|atan(',
@@ -13,10 +31,22 @@ const nums='7||STO 8||RCL 9||CLR DEL||INS AC||OFF 4||nPr|permutations( 5||nCr|co
 function render(i){
  if(i!==3&&location.hash==='#grafica')history.replaceState(null,'',location.pathname+location.search)
  model=i;try{localStorage.trio=i}catch{}
- document.body.classList.toggle('g4',i===3);document.body.classList.remove('expanded');$('#graph').hidden=i!==3;$('article').hidden=i===3
- if(i===3){Array.from($('nav').children).forEach((b,j)=>{b.className=j===i?'on':'';b.setAttribute('aria-pressed',j===i)});requestAnimationFrame(()=>window.graphOpen?.());return}
+ document.body.classList.toggle('g4',i===3)
+ document.body.classList.toggle('retro',i===4)
+ document.body.classList.remove('expanded')
+ $('#graph').hidden=i!==3;$('article').hidden=i>=3;vintage.hidden=i!==4
+ for(const b of $('nav').children){
+  const selected=Number(b.dataset.model)===i
+  b.classList.toggle('on',selected);b.setAttribute('aria-pressed',selected)
+ }
+ if(i===4){
+  if(!vintage.hasAttribute('src'))vintage.src='../ti59/'
+  else vintage.contentWindow.focus()
+  return
+ }
+ if(i===3){requestAnimationFrame(()=>{if(model===3)window.graphOpen?.()});return}
  let [name,logo,id,brand,color,cl]=models[i];$('article').className=cl;$('strong').textContent=logo;$('small').textContent=id;$('.brand').textContent=brand
- Array.from($('nav').children).forEach((b,j)=>{b.className=j===i?'on':'';b.setAttribute('aria-pressed',j===i)})
+
  $('.row button').textContent=shift?'2nd ✓':i===1?'2nd':i===2?'2ndF':'SHIFT';$('.row button').classList.toggle('held',shift)
  let keys=rows.join(' ').split(' '),order=[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],[12,9,10,11,4,5,16,2,3,1,0,8,7,14,15,6,13,17],[2,3,1,16,4,5,8,9,10,11,14,15,0,13,12,7,6,17]][i]
  for(let [el,arr] of [[$('#sci'),order.map(n=>keys[n])],[$('#nums'),nums]]){
@@ -78,7 +108,7 @@ function press(k){
  }catch{show('Dato non valido')}
 }
 exp.oninput=preview;exp.onclick=()=>done=false
-document.addEventListener('keydown',e=>{if(model===3||dlg.open||e.metaKey||e.ctrlKey||e.altKey)return;let k=e.key;if(k==='Enter'||k==='='){e.preventDefault();equal();return}
+document.addEventListener('keydown',e=>{if(model>=3||dlg.open||e.metaKey||e.ctrlKey||e.altKey)return;let k=e.key;if(k==='Enter'||k==='='){e.preventDefault();equal();return}
  if(k==='Escape'){press('AC');return}
  if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();hist(k==='ArrowUp'?1:-1);return}
  if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();move(k==='ArrowLeft'?-1:1);return}
@@ -154,7 +184,7 @@ function panel(title='Menu'){
  if(title==='Menu'){
  let g=grid();for(let key of ['Cronologia','Memoria','Funzioni','Costanti','Foglio di calcolo',...Object.keys(forms),'Guida'])button(g,key,()=>panel(key))
  }else if(title==='Foglio di calcolo'){spreadsheet()}else if(title==='Guida'){
- note('CALC · Tre interfacce ispirate ai modelli originali. I tasti e i menu sono adattati al web. Le funzioni disponibili sono condivise. Grafica G4 aggiunge un piano cartesiano interattivo.')
+ note('CALC · Tre interfacce ispirate ai modelli originali. I tasti e i menu sono adattati al web. Le funzioni disponibili sono condivise. La TI-59 ha una propria guida e schede programmabili. Grafica G4 aggiunge un piano cartesiano interattivo.')
  note('SHIFT, 2nd o 2ndF attivano le scritte sopra i tasti. Tocca DEG per passare a radianti o gradi centesimali. Norm cambia il formato del risultato.')
  note('Inserisci i decimali con il punto. Separa gli argomenti con una virgola. Le parentesi finali si chiudono automaticamente. Per esempio nthRoot(27,3).')
  note('Usa le frecce verticali per la cronologia. Con la tastiera del PC premi Invio per calcolare, Esc per cancellare. I risultati numerici sono approssimati. Integrale, derivata e Solve dipendono dall’intervallo o dal punto scelto.')
