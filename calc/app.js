@@ -3,7 +3,7 @@ const models=[['Casio','CASIO','fx-991CW','ClassWiz','#eeeae0',''],['TI','Texas 
 let model=4,shift=false,done=false,angle='DEG',format='Norm',historyList=[],hi=-1,vars={Ans:0,A:0,B:0,C:0,D:0,E:0,F:0,M:0,x:0,y:0},last=0
 try{historyList=JSON.parse(localStorage.trioH||'[]');}catch{}
 // Mantieni gli indici già salvati, anche per la Casio (0).
-try{const prior=localStorage.getItem('trio');if(/^[0-5]$/.test(prior))model=Number(prior)}catch{}
+try{const prior=localStorage.getItem('trio');if(/^[0-6]$/.test(prior))model=Number(prior)}catch{}
 const chooser=$('#chooser')
 function chooseModel(){
  chooser.showModal()
@@ -24,7 +24,11 @@ vintage.onload=()=>{
  css.textContent=`
  body{background:transparent;padding:4px}
  body:before,nav a{display:none}
- nav button:first-child{color:#ffd084;font-weight:bold}
+ .top{padding-right:0}
+ .top i{flex:1;margin:0 2cqw}
+ .top .switch{position:relative;font:bold clamp(12px,3.2cqw,17px) Arial;color:#ffe1a5;border:1px solid #dcb87880;background:linear-gradient(#483b2d,#29251f);border-radius:1.9cqw;padding:0 1.8cqw;height:7.6cqw;white-space:nowrap;box-shadow:inset 0 1px #fff2,0 1px 2px #0008}
+ .top .switch:before{content:"";position:absolute;inset:-1.1cqw 0}
+ .top .switch:active{filter:brightness(.85)}
  @media(max-aspect-ratio:6/5),(min-height:601px){
   main{width:min(96vw,51dvh,510px)}
   #keys{height:min(123.5cqw,calc(100dvh - 90cqw - 10px));grid-template-rows:repeat(9,minmax(0,1fr));row-gap:min(1.15cqw,0.42dvh)}
@@ -32,13 +36,11 @@ vintage.onload=()=>{
   .key span{height:39%;line-height:1;display:grid;align-items:center}
   .key b{height:60%}
  }
- @media(min-aspect-ratio:6/5) and (max-height:600px){main{width:min(96vw,149dvh)}}
+ @media(min-aspect-ratio:6/5) and (max-height:600px){main{width:min(96vw,149dvh)}.top{height:13cqw}.top .switch{height:12cqw;font-size:clamp(11px,4.6cqw,16px)}}
  `
- const trigger=page.createElement('button')
- trigger.textContent='Modelli ▾'
- trigger.setAttribute('aria-haspopup','dialog')
+ const trigger=page.importNode($('header .switch'),true)
  trigger.onclick=chooseModel
- page.querySelector('nav').prepend(trigger)
+ page.querySelector('.top').append(trigger)
  page.head.append(css)
  if(model===4)vintage.contentWindow.focus()
 }
@@ -47,9 +49,10 @@ models.push(['Grafica','CALC','G4','Grafica','#37dec1','g4'])
 models.push(['TI-59','Texas Instruments','TI-59','#','#98623d','vintage'])
 models[1][0]='TI-30X'
 models.push(['Casio','CASIO','fx-991MS','S-V.P.A.M.','#485368','ms'])
-for(const i of [4,0,5,1,2,3]){
+models.push(['CAS 89','CAS 89','CAS 89','Algebra','#36615c','cas'])
+for(const i of [4,0,5,1,2,6,3]){
  const [name,,title,,color]=models[i]
- const b=button($('#options'),['Casio fx-991CW','TI-30X Pro','Sharp EL-W506T','Grafica G4','TI-59 Programmabile','Casio fx-991MS · S-V.P.A.M.'][i],()=>{
+ const b=button($('#options'),['Casio fx-991CW','TI-30X Pro','Sharp EL-W506T','Grafica G4','TI-59 Programmabile','Casio fx-991MS · S-V.P.A.M.','CAS 89 · Algebra e grafici'][i],()=>{
   chooser.close()
   if(i!==model)render(i)
  })
@@ -91,15 +94,22 @@ function msPress(action){
 }
 function render(i){
  if(i!==model){shift=alpha=false;mode()}
- if((i!==3&&location.hash==='#grafica')||(i!==5&&location.hash==='#svpam'))history.replaceState(null,'',location.pathname+location.search)
+ if((i!==3&&location.hash==='#grafica')||(i!==5&&location.hash==='#svpam')||(i!==6&&location.hash==='#cas89'))history.replaceState(null,'',location.pathname+location.search)
  model=i;try{localStorage.trio=i}catch{}
  document.body.classList.toggle('g4',i===3)
  document.body.classList.toggle('retro',i===4)
  document.body.classList.remove('expanded')
- $('#graph').hidden=i!==3;$('article').hidden=i===3||i===4;vintage.hidden=i!==4
+ $('#graph').hidden=i!==3;$('article').hidden=i===3||i===4||i===6;vintage.hidden=i!==4
+ document.body.classList.toggle('cas89',i===6)
+ $('#casBox').hidden=i!==6
  for(const b of $('#options').children){
   const selected=Number(b.dataset.model)===i
   b.classList.toggle('on',selected);b.setAttribute('aria-pressed',selected)
+ }
+ if(i===6){
+  const frame=$('#casFrame')
+  window.openCas89?.()
+  return
  }
  if(i===4){
   if(!vintage.hasAttribute('src'))vintage.src='../ti59/'
@@ -179,13 +189,13 @@ function press(k){
  }catch{show('Dato non valido')}
 }
 exp.oninput=preview;exp.onclick=()=>done=false
-document.addEventListener('keydown',e=>{if(chooser.open||model===3||model===4||dlg.open||e.metaKey||e.ctrlKey||e.altKey)return;let k=e.key;if(k==='Enter'||k==='='){e.preventDefault();equal();return}
+document.addEventListener('keydown',e=>{if(chooser.open||model===3||model===4||model===6||dlg.open||e.metaKey||e.ctrlKey||e.altKey)return;let k=e.key;if(k==='Enter'||k==='='){e.preventDefault();equal();return}
  if(k==='Escape'){press('AC');return}
  if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();hist(k==='ArrowUp'?1:-1);return}
  if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();move(k==='ArrowLeft'?-1:1);return}
  if(k==='Backspace'){e.preventDefault();press('DEL');return}
  if(k.length===1&&/[\w.,+*/^!%()\[\] -]/.test(k)){e.preventDefault();put(k==='-'?'−':k)}})
-render(location.hash==='#grafica'?3:location.hash==='#svpam'?5:model);mode()
+render(location.hash==='#grafica'?3:location.hash==='#svpam'?5:location.hash==='#cas89'?6:model);mode()
 function list(s){return s.trim().split(/[ ,;]+/).map(x=>real(calc(x)))}
 function real(x){if(typeof x!=='number'||!Number.isFinite(x))throw Error('Inserisci numeri reali');return x}
 function matrix(s){let a=s.split(';').map(list);if(a.some(r=>r.length!==a[0].length)||a.length>10||a[0].length>10)throw Error('Controlla le dimensioni della matrice');return a}
@@ -260,7 +270,7 @@ function panel(title='Menu'){
  }else if(title==='Menu'){
  let g=grid();for(let key of ['Cronologia','Memoria','Funzioni','Costanti','Foglio di calcolo',...Object.keys(forms),'Guida'])button(g,key,()=>panel(key))
  }else if(title==='Foglio di calcolo'){spreadsheet()}else if(title==='Guida'){
- note('CALC · Tre interfacce ispirate ai modelli originali. I tasti e i menu sono adattati al web. Le funzioni disponibili sono condivise. La TI-59 ha una propria guida e schede programmabili. Grafica G4 aggiunge un piano cartesiano interattivo.')
+ note('CALC · Sette interfacce. CAS 89 integra il calcolo simbolico. I tasti e i menu sono adattati al web. Le funzioni disponibili sono condivise. La TI-59 ha una propria guida e schede programmabili. Grafica G4 aggiunge un piano cartesiano interattivo.')
  note('SHIFT, 2nd o 2ndF attivano le scritte sopra i tasti. Tocca DEG per passare a radianti o gradi centesimali. Norm cambia il formato del risultato.')
  note('Inserisci i decimali con il punto. Separa gli argomenti con una virgola. Le parentesi finali si chiudono automaticamente. Per esempio nthRoot(27,3).')
  note('Usa le frecce verticali per la cronologia. Con la tastiera del PC premi Invio per calcolare, Esc per cancellare. I risultati numerici sono approssimati. Integrale, derivata e Solve dipendono dall’intervallo o dal punto scelto.')
@@ -322,4 +332,4 @@ function spreadsheet(){
  update()
 }
 
-window.addEventListener('hashchange',()=>{if(location.hash==='#svpam')render(5)})
+window.addEventListener('hashchange',()=>{if(location.hash==='#svpam')render(5);if(location.hash==='#cas89')render(6)})
