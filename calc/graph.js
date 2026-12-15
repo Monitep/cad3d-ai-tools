@@ -135,6 +135,15 @@ $('#area').onclick=()=>{
  })
  $('#info').append(msg)
 }
+window.graphAddCas=s=>{
+ let i=curves.indexOf(s)
+ if(i<0)i=curves.findIndex(v=>!v.trim())
+ if(i<0&&curves.length>=6)return false
+ active=i<0?curves.length:i
+ curves[active]=s;hidden[active]=false;unit='RAD'
+ render(3)
+ return true
+}
 window.graphOpen=()=>{$('#full').textContent='⛶ Espandi';editor();resize()}
 if(location.hash==='#grafica')render(3)
 if(model===3)window.graphOpen()
