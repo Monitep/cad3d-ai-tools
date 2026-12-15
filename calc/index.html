@@ -38,7 +38,18 @@ h2{font-size:21px;margin:9px 0 23px}.grid{display:grid;grid-template-columns:1fr
 @media(min-aspect-ratio: 6/5) and (max-height:600px){main{width:min(96vw,149dvh)}article{display:grid;grid-template-columns:45% 52%;column-gap:3%;padding:1.4cqw 3cqw 2.5cqw}.top{font-size:50%;container-type:inline-size;align-self:center}.keys{container-type:inline-size}.row{height:18cqw}#nums{margin-top:1cqw}.k span{font-size:3cqw}}
 .pad button:nth-child(even){font-size:4.5cqw}
 @media(min-aspect-ratio: 6/5) and (max-height:600px){main{width:min(96vw,162dvh)}article{padding-left:2cqw;padding-right:2cqw}.top{align-self:stretch;display:flex;flex-direction:column;justify-content:center}.row>button{height:13cqw;font-size:3.3cqw}.lcd{height:43cqw}#exp{height:14cqw}#res{height:20cqw}.status{height:9cqw}.row{height:22cqw}}
-</style><link rel="stylesheet" href="graph.css?v=66">
+@media(max-aspect-ratio:6/5),(min-height:601px){main:has(article.ms:not([hidden])){width:min(calc(100vw - 14px),calc((100dvh - 21px - env(safe-area-inset-bottom) - env(safe-area-inset-top)) / 1.89),490px)}}
+article.ms{--case:#364152;--edge:#202733;--ink:#f6f7fa;--accent:#ffcf68;--key:#212731;--ac:#b74951;--num:#616b79;--nc:white;--op:#616b79;background:linear-gradient(100deg,#191f28,#4b5667 4%,#354153 32%,#293345 90%,#161d27);border-radius:8cqw 8cqw 13cqw 13cqw;padding-block:2.7cqw 5cqw}
+.ms header{height:10cqw;margin-bottom:1.6cqw}.ms aside{border-radius:.5cqw}.ms section{padding:1.6cqw 2cqw;background:#151b25}.ms .lcd{background:linear-gradient(152deg,#afbba5,#cad1b8 48%,#acb8a2)}
+.ms .brand{font:bold italic 3.8cqw/6.6cqw Georgia;color:#e3e7ed;text-shadow:0 1px #111;letter-spacing:.35cqw}
+.ms .row>button{background:linear-gradient(#697484,#424b5a);color:white;height:7.8cqw}.ms .row>button:first-child{color:#ffdc81}.ms .row>button:nth-child(2),.ms em{color:#ff949b}.ms em{font-style:normal;margin-left:1cqw}
+.ms .pad{color:#303947;background:linear-gradient(155deg,#f3f5f6,#99a4b1 65%,#c2c9d0);border:1px solid #222}
+.ms .pad button:nth-child(3){background:transparent;font-size:2.3cqw}
+.ms #sci b{height:7.5cqw;border-radius:2cqw 2cqw 3.4cqw 3.4cqw;background:linear-gradient(#343b47,#191f29)}
+.ms #nums{margin-top:2cqw;padding-top:0}.ms #nums b{height:9cqw;border-radius:1.8cqw 1.8cqw 3cqw 3cqw;color:white}.ms #nums .eq b{background-color:var(--num)}
+.ms .k span{height:4cqw;line-height:4cqw}
+@media(min-aspect-ratio:6/5) and (max-height:600px){article.ms{padding-block:1cqw 2cqw;border-radius:4cqw}.ms .row>button{height:12cqw}.ms .row{margin-top:4cqw}}
+</style><link rel="stylesheet" href="graph.css?v=67">
 <main><iframe id="vintage" title="Texas Instruments TI-59 programmabile" hidden></iframe><article hidden><div class=top><header><div><strong></strong><small></small></div><aside></aside><button class="switch" aria-haspopup="dialog">Modelli ▾</button></header>
 <section><div class=lcd><div class=status><button id=angle>DEG</button><button id=fmt>Norm</button><div id=mode></div><button onclick="panel('Cronologia')" aria-label=Cronologia>↶</button></div><input id=exp aria-label=Espressione autocomplete=off spellcheck=false inputmode=none><output id=res aria-live=polite>0</output></div></section>
 <div class=brand></div>
@@ -53,5 +64,5 @@ h2{font-size:21px;margin:9px 0 23px}.grid{display:grid;grid-template-columns:1fr
 </main>
 <dialog><button style="float:right" onclick="dlg.close()">✕</button><h2></h2><div id=body></div><pre id=out></pre></dialog>
 <dialog id="chooser" aria-labelledby="chooserTitle"><button class="dismiss" aria-label="Chiudi">✕</button><h2 id="chooserTitle">Cambia modello</h2><div id="options"></div></dialog>
-<script src="math.js"></script><script src="app.js?v=66"></script>
+<script src="math.js"></script><script src="app.js?v=67"></script>
 <script src="graph.js"></script></html>
