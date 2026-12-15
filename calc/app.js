@@ -3,7 +3,7 @@ const models=[['Casio','CASIO','fx-991CW','ClassWiz','#eeeae0',''],['TI','Texas 
 let model=4,shift=false,done=false,angle='DEG',format='Norm',historyList=[],hi=-1,vars={Ans:0,A:0,B:0,C:0,D:0,E:0,F:0,M:0,x:0,y:0},last=0
 try{historyList=JSON.parse(localStorage.trioH||'[]');}catch{}
 // Mantieni gli indici già salvati, anche per la Casio (0).
-try{const prior=localStorage.getItem('trio');if(/^[0-4]$/.test(prior))model=Number(prior)}catch{}
+try{const prior=localStorage.getItem('trio');if(/^[0-5]$/.test(prior))model=Number(prior)}catch{}
 const chooser=$('#chooser')
 function chooseModel(){
  chooser.showModal()
@@ -46,9 +46,10 @@ function button(parent,label,fn,cl=''){let b=document.createElement('button');b.
 models.push(['Grafica','CALC','G4','Grafica','#37dec1','g4'])
 models.push(['TI-59','Texas Instruments','TI-59','#','#98623d','vintage'])
 models[1][0]='TI-30X'
-for(const i of [4,0,1,2,3]){
+models.push(['Casio','CASIO','fx-991MS','S-V.P.A.M.','#485368','ms'])
+for(const i of [4,0,5,1,2,3]){
  const [name,,title,,color]=models[i]
- const b=button($('#options'),['Casio fx-991CW','TI-30X Pro','Sharp EL-W506T','Grafica G4','TI-59 Programmabile'][i],()=>{
+ const b=button($('#options'),['Casio fx-991CW','TI-30X Pro','Sharp EL-W506T','Grafica G4','TI-59 Programmabile','Casio fx-991MS · S-V.P.A.M.'][i],()=>{
   chooser.close()
   if(i!==model)render(i)
  })
@@ -60,13 +61,42 @@ const rows=[
 '(-)|−|abs|abs( °′″|DMS|∠|polar( hyp|Hyperboliche|arg|arg( sin|sin(|sin⁻¹|asin( cos|cos(|cos⁻¹|acos( tan|tan(|tan⁻¹|atan(',
 'π|π|e|e S⇄D|frac|ENG|Eng (|(|%|% )|)|!|! x⁻¹|^(-1)|nCr|combinations( M+|M+|M−|M−']
 const nums='7||STO 8||RCL 9||CLR DEL||INS AC||OFF 4||nPr|permutations( 5||nCr|combinations( 6||x!|! ×||GCD|gcd( ÷||LCM|lcm( 1||STAT|Statistica 2||MATR|Matrici 3||VECT|Vettori +||Pol|polar( −||Rec|rect( 0||Rnd|round( .||Ran#|random() ×10ˣ|×10^|π|π Ans||,|, =||≈|='.split(' ')
+let alpha=false
+const msRows=[
+ 'CALC|CALC|SOLVE|Solve ∫dx|∫_Integrale|d/dx|Derivata x⁻¹|^(-1)|x!|! nCr|combinations(|nPr|permutations( Pol(|polar(|Rec(|rect( x³|^3|∛|cbrt(',
+ 'aᵇ⁄c|ab|d/c|mixed √|sqrt(|∛|cbrt( x²|^2|abs|abs( ^|^|ⁿ√|nthRoot( log|log10(|10ˣ|10^( ln|ln(|eˣ|e^(',
+ rows[1], 'RCL||STO ENG|Eng|S⇄D|frac (|(|%|% )|)|,|, ,|,|i|i M+||M−'
+].join(' ').split(' ')
+const msNums='7||CONST|Costanti 8||CONV|Conversioni 9||CLR DEL||INS AC||OFF 4||STAT|Statistica 5||REG|Regressione 6||BASE|Basi_e_logica ×||GCD|gcd( ÷||LCM|lcm( 1||MAT|Matrici 2||VCT|Vettori 3||EQN|Equazioni +||Pol|polar( −||Rec|rect( 0||Rnd|round( .||Ran#|random() EXP|×10^|π|π Ans||DRG|DRG =||%|%'.split(' ')
+function msVariables(){return Object.keys(vars).filter(n=>n!=='Ans'&&exp.value.split(/[^A-Za-z]+/).includes(n))}
+function msPress(action){
+ if(action==='ab')return press(done?'frac':'÷')
+ if(action==='DRG')return $('#angle').click()
+ if(action==='CALC'){
+  const names=msVariables()
+  if(!names.length)return exp.value?equal():panel("Funzioni")
+  panel('CALC')
+  return
+ }
+ const title=action.replaceAll('_',' ')
+ if(Object.hasOwn(forms,title)||action==='Costanti') {
+  panel(title)
+  if(['Solve','Derivata','∫ Integrale'].includes(title)&&exp.value.includes('x'))body.querySelector('input').value=exp.value
+  return
+ }
+ if(['combinations(','permutations('].includes(action)&&exp.value&&exp.selectionStart===exp.value.length&&/[0-9)]$/.test(exp.value)){
+  exp.value=action+(done?'Ans':exp.value)+',';preview();return
+ }
+ press(action)
+}
 function render(i){
- if(i!==3&&location.hash==='#grafica')history.replaceState(null,'',location.pathname+location.search)
+ if(i!==model){shift=alpha=false;mode()}
+ if((i!==3&&location.hash==='#grafica')||(i!==5&&location.hash==='#svpam'))history.replaceState(null,'',location.pathname+location.search)
  model=i;try{localStorage.trio=i}catch{}
  document.body.classList.toggle('g4',i===3)
  document.body.classList.toggle('retro',i===4)
  document.body.classList.remove('expanded')
- $('#graph').hidden=i!==3;$('article').hidden=i>=3;vintage.hidden=i!==4
+ $('#graph').hidden=i!==3;$('article').hidden=i===3||i===4;vintage.hidden=i!==4
  for(const b of $('#options').children){
   const selected=Number(b.dataset.model)===i
   b.classList.toggle('on',selected);b.setAttribute('aria-pressed',selected)
@@ -80,15 +110,24 @@ function render(i){
  let [name,logo,id,brand,color,cl]=models[i];$('article').className=cl;$('strong').textContent=logo;$('small').textContent=id;$('.brand').textContent=brand
 
  $('.row button').textContent=shift?'2nd ✓':i===1?'2nd':i===2?'2ndF':'SHIFT';$('.row button').classList.toggle('held',shift)
+ const ms=i===5,[,al,menu,on]=document.querySelectorAll('.row>button')
+ al.textContent=ms?'ALPHA':'VAR';al.classList.toggle('held',alpha)
+ al.onclick=()=>{if(!ms)return panel('Memoria');alpha=!alpha;shift=false;render(i);mode()}
+ menu.textContent=ms?'MODE':'MENU';on.textContent=ms?'ON':'ƒ(x)'
+ on.onclick=()=>ms?press('AC'):panel('Funzioni')
+ $('.pad button:nth-child(3)').textContent=ms?'REPLAY':'OK'
  let keys=rows.join(' ').split(' '),order=[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],[12,9,10,11,4,5,16,2,3,1,0,8,7,14,15,6,13,17],[2,3,1,16,4,5,8,9,10,11,14,15,0,13,12,7,6,17]][i]
- for(let [el,arr] of [[$('#sci'),order.map(n=>keys[n])],[$('#nums'),nums]]){
- el.replaceChildren();arr.forEach(key=>{let [a,b,c,d]=key.split('|');b=b||a;d=d||c
- let btn=button(el,'',()=>{let action=shift?d:b;if(shift)toggleShift();press(action)},'k '+(['DEL','AC'].includes(a)?'hot':['×','÷','+','−'].includes(a)?'op':a==='='?'eq':a.length>1?'sm':''))
- let s=document.createElement('span'),k=document.createElement('b');s.textContent=shift?a:c;k.textContent=shift?c:a;if(k.textContent.length>=4)k.style.fontSize='3.3cqw';btn.append(s,k)})
+ for(let [el,arr] of [[$('#sci'),ms?msRows:order.map(n=>keys[n])],[$('#nums'),ms?msNums:nums]]){
+ el.replaceChildren();arr.forEach((key,j)=>{let [a,b,c,d]=key.split('|');b=b||a;d=d||c
+ const variable=ms&&el.id==='sci'?({12:'A',13:'B',14:'C',15:'D',16:'E',17:'F',21:'x',22:'y',23:'M'})[j]:null
+ let btn=button(el,'',()=>{let action=alpha&&variable?variable:shift?d:b;if(shift)toggleShift();if(alpha){alpha=false;render(i);mode()};if(ms)msPress(action);else press(action)},'k '+(['DEL','AC'].includes(a)?'hot':['×','÷','+','−'].includes(a)?'op':a==='='?'eq':a.length>1?'sm':''))
+ let s=document.createElement('span'),k=document.createElement('b');s.textContent=shift?a:c;k.textContent=alpha&&variable?variable:shift?c:a;
+ if(variable){let v=document.createElement('em');v.textContent=variable;s.append(v)}
+ if(k.textContent.length>=4)k.style.fontSize='3.3cqw';btn.append(s,k)})
  }
 }
-function toggleShift(){shift=!shift;render(model);mode()}
-function mode(){ $('#mode').textContent=(vars.M?'M ':'')+(shift?'S':'');$('#angle').textContent=angle;$('#fmt').textContent=format }
+function toggleShift(){alpha=false;shift=!shift;render(model);mode()}
+function mode(){ $('#mode').textContent=(vars.M?'M ':'')+(shift?'S':alpha?'A':'');$('#angle').textContent=angle;$('#fmt').textContent=format }
 $('#angle').onclick=()=>{angle=({DEG:'RAD',RAD:'GRAD',GRAD:'DEG'})[angle];mode();preview()}
 $('#fmt').onclick=()=>{format=({Norm:'Sci',Sci:'Eng',Eng:'Fix2',Fix2:'Norm'})[format];mode();show(last)}
 function factor(){return angle==='DEG'?Math.PI/180:angle==='GRAD'?Math.PI/200:1}
@@ -140,13 +179,13 @@ function press(k){
  }catch{show('Dato non valido')}
 }
 exp.oninput=preview;exp.onclick=()=>done=false
-document.addEventListener('keydown',e=>{if(chooser.open||model>=3||dlg.open||e.metaKey||e.ctrlKey||e.altKey)return;let k=e.key;if(k==='Enter'||k==='='){e.preventDefault();equal();return}
+document.addEventListener('keydown',e=>{if(chooser.open||model===3||model===4||dlg.open||e.metaKey||e.ctrlKey||e.altKey)return;let k=e.key;if(k==='Enter'||k==='='){e.preventDefault();equal();return}
  if(k==='Escape'){press('AC');return}
  if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();hist(k==='ArrowUp'?1:-1);return}
  if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();move(k==='ArrowLeft'?-1:1);return}
  if(k==='Backspace'){e.preventDefault();press('DEL');return}
  if(k.length===1&&/[\w.,+*/^!%()\[\] -]/.test(k)){e.preventDefault();put(k==='-'?'−':k)}})
-render(location.hash==='#grafica'?3:model);mode()
+render(location.hash==='#grafica'?3:location.hash==='#svpam'?5:model);mode()
 function list(s){return s.trim().split(/[ ,;]+/).map(x=>real(calc(x)))}
 function real(x){if(typeof x!=='number'||!Number.isFinite(x))throw Error('Inserisci numeri reali');return x}
 function matrix(s){let a=s.split(';').map(list);if(a.some(r=>r.length!==a[0].length)||a.length>10||a[0].length>10)throw Error('Controlla le dimensioni della matrice');return a}
@@ -213,7 +252,12 @@ function panel(title='Menu'){
  function note(s){let p=document.createElement('p');p.textContent=s;body.append(p)}
  function grid(){let g=document.createElement('div');g.className='grid';body.append(g);return g}
  function insert(s){dlg.close();put(s)}
- if(title==='Menu'){
+ if(title==='CALC'){
+ const names=msVariables(),form=document.createElement('form');body.append(form)
+ const inputs=names.map(n=>{const label=document.createElement('label'),input=document.createElement('input');label.textContent=n;input.value=fmt(vars[n]);label.append(input);form.append(label);return input})
+ button(form,'Calcola',null).type='submit'
+ form.onsubmit=e=>{e.preventDefault();try{const values=Object.fromEntries(names.map((n,j)=>[n,calc(inputs[j].value)]));compile(exp.value)(values);Object.assign(vars,values);dlg.close();done=false;equal()}catch{out.textContent='Verifica i valori e la formula.'}}
+ }else if(title==='Menu'){
  let g=grid();for(let key of ['Cronologia','Memoria','Funzioni','Costanti','Foglio di calcolo',...Object.keys(forms),'Guida'])button(g,key,()=>panel(key))
  }else if(title==='Foglio di calcolo'){spreadsheet()}else if(title==='Guida'){
  note('CALC · Tre interfacce ispirate ai modelli originali. I tasti e i menu sono adattati al web. Le funzioni disponibili sono condivise. La TI-59 ha una propria guida e schede programmabili. Grafica G4 aggiunge un piano cartesiano interattivo.')
@@ -277,3 +321,5 @@ function spreadsheet(){
  for(let i=1;i<=45;i++){let tr=table.insertRow();tr.insertCell().textContent=i;for(let col of 'ABCDE'){let k=col+i,el=document.createElement('input');cells[k]=el;el.style='width:82px;padding:5px;margin:0;font-size:16px';el.setAttribute('aria-label',k);el.onfocus=()=>el.value=sheet[k]||'';el.onblur=()=>{sheet[k]=el.value;update()};el.onkeydown=e=>{if(e.key==='Enter')el.blur()};tr.insertCell().append(el)}}
  update()
 }
+
+window.addEventListener('hashchange',()=>{if(location.hash==='#svpam')render(5)})
