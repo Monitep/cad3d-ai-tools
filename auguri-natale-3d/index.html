@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071c1f"><meta property="og:title" content="Un Natale da esplorare · CAD3D.Expert"><meta property="og:description" content="Una piccola meraviglia in 3D. Apri la cartolina, visita il villaggio e fai cadere la neve."><meta property="og:type" content="website"><meta property="og:image" content="https://www.cad3d.expert/ai/auguri-natale-3d/cartolina.webp">
+<title>Un Natale da esplorare · CAD3D.Expert</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="world" aria-label="Diorama di Natale in tre dimensioni">
+<div id="stage"></div>
+<header id="top"><div class="brand"><img src="logo.png" alt="CAD3D.Expert"></div><span class="kicker">NATALE 2026</span><h1>Un Natale da esplorare</h1><p>Un mondo in miniatura, tutto da scoprire.</p></header>
+<div id="intro"><div class="intro-photo"></div><div class="intro-shade"></div><div class="intro-copy"><span class="kicker">UNA CARTOLINA INTERATTIVA</span><h2>La magia<br>prende forma.</h2><p>Un piccolo mondo custodisce un grande augurio.</p><button id="open" class="primary">Apri la cartolina</button><small id="load">La scena si prepara…</small></div></div>
+<div class="hint" id="hint">Trascina per girare · Pizzica per avvicinarti</div>
+<nav id="views" aria-label="Punti di vista"><button data-view="all" aria-pressed="true">Panorama</button><button data-view="village" aria-pressed="false">Villaggio</button><button data-view="tree" aria-pressed="false">Albero</button><button data-view="logo" aria-pressed="false">Logo 3D</button></nav>
+<section id="actions" aria-label="Interazioni"><button id="snow" aria-label="Cambia intensità della neve" aria-pressed="true"><span class="symbol" aria-hidden="true">❄</span><span id="snowTitle">Fai nevicare</span><small id="snowState">Neve leggera</small></button><button id="lights" aria-pressed="false"><span class="symbol" aria-hidden="true">◐</span><span>Luci della sera</span><small id="lightState">Giorno</small></button><button id="gift"><span class="symbol" aria-hidden="true">🎁</span><span>Apri il regalo</span><small>Una sorpresa</small></button></section>
+<div id="foot"><a href="https://www.cad3d.expert/" target="_blank" rel="noopener">Arch. Michele Petino · CAD3D.Expert</a><button id="share" type="button">Condividi</button></div>
+<div id="error" role="status" hidden><h2>Un Natale da esplorare</h2><p>Questo browser non riesce a visualizzare la scena interattiva in 3D. Puoi comunque guardare la cartolina di Natale.</p><img src="cartolina.webp" alt="Cartolina di Natale"></div>
+<dialog id="wish"><div class="wish-content"><button id="close" class="close" aria-label="Chiudi">×</button><span class="kicker">UN AUGURIO SPECIALE</span><div class="wish-star">★</div><h2>Buon Natale</h2><p>e un 2027 ricco<br>di nuove prospettive.</p><img src="logo.png" alt="CAD3D.Expert"><small>Arch. Michele Petino</small><button id="again" class="primary">Torna alla magia</button></div></dialog>
+</main><script type="module" src="app.js"></script>
+</body></html>
