@@ -7,3 +7,5 @@
 #world{background:radial-gradient(ellipse at 50% 43%,#163337,#071b1e 74%)}
 @media(max-width:680px){#stage{top:90px;bottom:calc(149px + env(safe-area-inset-bottom))}}
 @media(max-height:500px) and (min-width:680px){#stage{top:50px;bottom:90px}}
+
+#motion{position:absolute;z-index:3;top:calc(max(18px,env(safe-area-inset-top)) + 30px);right:18px;border:1px solid #dcb77180;color:#ffe0a6;background:#0d2525d9;padding:9px 13px;font-size:.81rem;font-weight:650;min-height:42px;border-radius:20px}#world:not(.ready) #motion{visibility:hidden}@media(max-width:680px){#motion{top:calc(max(12px,env(safe-area-inset-top)) + 95px);left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;min-height:38px;padding:8px 14px}.hint{font-size:.64rem;line-height:1.1}}@media(max-height:500px) and (min-width:680px){#motion{top:8px;right:9px;min-height:34px;padding:5px 9px}}
