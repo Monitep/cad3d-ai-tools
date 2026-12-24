@@ -1,0 +1,66 @@
+/* Christmas greeting — integrated controls. The original engine and UI
+   remain available if this enhancement cannot initialize. */
+:root{--gd-ink:#fff1d7;--gd-muted:#dfc899;--gd-gold:#e5bf7c;--gd-surface:#101b2aef;--gd-border:#c9a76b60;--gd-bottom:max(12px,env(safe-area-inset-bottom));--gd-dock-height:102px;--gd-panel-bottom:calc(var(--gd-bottom) + var(--gd-dock-height) + 10px)}
+#gd-dock[hidden],#gd-restore[hidden]{display:none!important}
+.gd-ui #gl-hud,.gd-ui #hud,.gd-ui #gl-cabkey{display:none!important}
+.gd-ui #gd-dock{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:var(--gd-bottom);width:min(590px,calc(100vw - 24px));box-sizing:border-box;color:var(--gd-ink);background:var(--gd-surface);border:1px solid var(--gd-border);border-radius:16px;box-shadow:0 6px 24px #0207116e;font:500 13px/1.2 var(--gl-sans,system-ui,sans-serif);overflow:hidden;touch-action:manipulation}
+#gd-status{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;min-height:40px;padding-left:14px;gap:8px;border-bottom:1px solid #e1bc792b;letter-spacing:.015em}
+#gd-station{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--gl-serif,Georgia,serif);font-size:15px}
+#gd-trip{color:var(--gd-muted);white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+#gd-dock button,#gd-restore,.gd-ui #winter-controls button,.gd-ui #winter-controls summary,.gd-ui #winter-light summary{box-sizing:border-box;cursor:pointer;touch-action:manipulation;color:var(--gd-ink)}
+#gd-dock button,#gd-restore{font:inherit;background:transparent;border:0}
+#gd-dock button:focus-visible,#gd-restore:focus-visible,.gd-ui #winter-controls button:focus-visible,.gd-ui #winter-controls summary:focus-visible,.gd-ui #winter-light summary:focus-visible{outline:2px solid #ffe2a1;outline-offset:-3px}
+#gd-status button{display:grid;place-items:center;min-height:44px;width:44px;color:var(--gd-muted)}
+#gd-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:4px 5px 5px}
+#gd-actions button{min-width:0;min-height:51px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;border-radius:10px;padding:5px 2px;color:var(--gd-ink);font-size:11.5px;line-height:1.15}
+#gd-actions button[aria-expanded=true],#gd-actions button[aria-pressed=true]{color:#ffe1a6;background:#d3ad6729}
+#gd-actions button:disabled{opacity:.42;cursor:default}
+#gd-actions button svg,#gd-status button svg,#gd-restore svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#gd-actions button:first-child{color:#ffd697}
+@media(hover:hover){#gd-actions button:hover,#gd-status button:hover{background:#d3ad671c}}
+#gd-restore{position:fixed;z-index:8;bottom:var(--gd-bottom);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--gd-surface);border:1px solid var(--gd-border);border-radius:999px;box-shadow:0 4px 14px #0005;padding:9px 16px;min-height:44px;color:#ffe1a6;font:600 13px var(--gl-sans,system-ui,sans-serif)}
+/* One sheet, never several uncoordinated floating controls. */
+.gd-ui #winter-controls{top:auto;left:50%;right:auto;bottom:var(--gd-panel-bottom);transform:translateX(-50%);z-index:7;display:block;width:min(590px,calc(100vw - 24px));max-width:none;max-height:max(150px,calc(100dvh - var(--gd-panel-bottom) - 145px));overflow:auto;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box;background:#101b2afa;border:1px solid var(--gd-border);border-radius:15px;padding:14px;box-shadow:0 8px 26px #0008;font:500 13px/1.35 var(--gl-sans,system-ui,sans-serif)}
+.gd-ui #winter-controls[hidden],.gd-ui:not(.gd-views) #winter-controls{display:none!important}
+.gd-ui #winter-controls .gd-panel-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px;color:var(--gd-ink);font:500 19px/1.2 var(--gl-serif,Georgia,serif)}
+.gd-ui #winter-controls .gd-close{color:var(--gd-muted);min-width:44px;border:0;background:transparent;font:600 12px var(--gl-sans,system-ui,sans-serif);padding:4px}
+.gd-ui #winter-controls .gd-group-title{margin:12px 0 6px;color:var(--gd-muted);font-size:11px;font-weight:650;letter-spacing:.09em;text-transform:uppercase}
+.gd-ui #winter-controls .gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gd-ui #winter-controls button{min-height:44px;min-width:0;white-space:normal;overflow-wrap:normal;padding:7px 5px;font:inherit;border:1px solid #c9a76b40;background:#203044;border-radius:8px}
+.gd-ui #winter-controls button[data-shot=saloon],.gd-ui #winter-controls button[data-festival],.gd-ui #winter-controls button[data-santa]{color:#ffe0a2}
+.gd-ui #winter-controls button[aria-current=true]{border-color:#e5bf7c;background:#59492c;color:#fff4d9}
+.gd-ui #winter-controls .gd-direct{display:none}
+.gd-ui #winter-controls details{margin-top:9px}
+.gd-ui #winter-controls summary{background:transparent;padding:10px 0;font-size:12px;color:var(--gd-muted);min-height:40px}
+.gd-ui #winter-controls details div{position:static;width:auto;box-sizing:border-box;background:#203044;border-radius:8px;padding:10px;font-size:12px}
+.gd-ui #winter-light{box-sizing:border-box;top:auto;right:auto;left:50%;bottom:var(--gd-panel-bottom);transform:translateX(-50%);width:min(370px,calc(100vw - 24px));max-width:none;max-height:max(150px,calc(100dvh - var(--gd-panel-bottom) - 145px));overflow:auto;overscroll-behavior:contain;z-index:7;border:1px solid var(--gd-border);border-radius:15px;background:#101b2afa;padding:10px;box-shadow:0 8px 26px #0008}
+.gd-ui #winter-light[hidden],.gd-ui #winter-light:not([open]){display:none!important}
+.gd-ui #winter-light summary{width:100%;margin:0;border:0;background:transparent;border-radius:0;text-align:center;padding:9px 6px;min-height:40px;color:var(--gd-muted)}
+.gd-ui #winter-light .light-sheet{width:100%;box-sizing:border-box;margin:0;border:0;box-shadow:none;padding:7px;background:transparent}
+.gd-ui #winter-light button{min-height:44px}
+.gd-ui.explore-mode #gd-dock,.gd-ui.explore-mode #gd-restore,.gd-ui.explore-mode #winter-controls,.gd-ui.explore-mode #winter-light,.gd-ui.director #gd-dock,.gd-ui.director #gd-restore,.gd-ui.director #winter-controls,.gd-ui.director #winter-light,.gd-ui.photo #gd-dock,.gd-ui.photo #gd-restore,.gd-ui.photo #winter-controls,.gd-ui.photo #winter-light{display:none!important}
+.gd-ui.director #winter-exit:not([hidden]){display:block;z-index:8;position:fixed;bottom:var(--gd-bottom);right:12px;min-height:44px;background:var(--gd-surface);border-radius:10px}
+.gd-ui.explore-mode #explore-panel{left:50%;right:auto;bottom:var(--gd-bottom);width:min(590px,calc(100vw - 24px));transform:translateX(-50%);background:var(--gd-surface);border:1px solid var(--gd-border);border-radius:14px;padding:6px;box-sizing:border-box}
+.gd-ui #explore-panel .explore-actions{justify-content:center;flex-wrap:wrap;width:100%;padding:0;margin:0}
+.gd-ui.explore-mode #explore-hint{background:#101b2ae8;border-color:var(--gd-border);font-size:12px}
+.gd-ui.photo #gl-toast{z-index:8;white-space:normal;max-width:calc(100vw - 30px);text-align:center;line-height:1.35}
+@media(max-width:680px){
+ #gd-status{padding-left:12px;gap:5px}
+ #gd-station{font-size:14px}
+ #gd-trip{font-size:11px}
+ .gd-ui #winter-controls{padding:10px}
+ .gd-ui #winter-controls .gd-group-title{margin:8px 0 5px}
+ .gd-ui #winter-controls button{font-size:12px}
+ /* The header remains a greeting, with no overlapping telemetry. */
+ .gd-ui #christmas-greeting{padding-top:2px}
+}
+@media(max-height:500px) and (min-width:681px){
+ :root{--gd-dock-height:68px}
+ #gd-dock{display:grid;grid-template-columns:minmax(160px,1fr) minmax(270px,2fr)}
+ #gd-status{border-bottom:0;border-right:1px solid #e1bc792b;grid-template-columns:minmax(0,1fr) 44px;gap:2px;padding-left:10px}
+ #gd-trip{grid-column:1;grid-row:2;padding-bottom:7px}
+ #gd-status button{grid-column:2;grid-row:1/3}
+ #gd-actions button{min-height:55px}
+ .gd-ui #winter-controls{max-height:max(145px,calc(100dvh - var(--gd-panel-bottom) - 136px))}
+}
+@media(prefers-reduced-motion:reduce){#gd-dock *,#gd-restore{transition:none!important}}
