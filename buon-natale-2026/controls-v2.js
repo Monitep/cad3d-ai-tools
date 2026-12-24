@@ -84,7 +84,7 @@
     const read=s=>$(s,hud)?.textContent?.trim()||'';
     const name=read('.gl-name'),time=read('.gl-time'),speed=read('.gl-kmh');
     const busy=places.find(b=>b.disabled);
-    setText($('#gd-station',dock),busy&&busy.textContent!=='Stazione'?busy.textContent.trim():name||'In viaggio');
+    const santa=$('#santa-visual-caption',nav);setText($('#gd-station',dock),santa&&!santa.hidden?santa.textContent.trim():busy&&busy.textContent!=='Stazione'?busy.textContent.trim():name||'In viaggio');
     setText($('#gd-trip',dock),[time,speed?speed+' km/h':''].filter(Boolean).join(' · '));
     let sound=original.sound.getAttribute('aria-pressed')==='true';
     buttons.sound.setAttribute('aria-pressed',String(sound));buttons.sound.setAttribute('aria-label',sound?'Disattiva audio':'Attiva audio');buttons.sound.disabled=original.sound.disabled;setIcon('sound',sound?'sound':'mute');
